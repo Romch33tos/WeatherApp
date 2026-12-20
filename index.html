@@ -15,7 +15,6 @@
 
   <style>
     :root {
-      /* Дневная палитра — приглушённая лавандово-мятная */
       --bg-day-1: #b9d9ee;
       --bg-day-2: #c3e6d9;
       --bg-rain-1: #b3c2d4;
@@ -465,32 +464,46 @@
       return 'wi-cloudy';
     }
 
-    // ========== МАСКОТЫ: облачко и солнышко ==========
+    // ========== МАСКОТЫ ==========
     function getMascotSVG(weatherCode, isNight) {
+      // СНЕГ — облачко со снежинками (не капельками!)
       if ((weatherCode >= 71 && weatherCode <= 77) || weatherCode === 85 || weatherCode === 86) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
-          <ellipse cx="60" cy="72" rx="34" ry="18" fill="#E8F2FC" stroke="#A9C7E8" stroke-width="2.5"/>
-          <circle cx="40" cy="66" r="16" fill="#E8F2FC" stroke="#A9C7E8" stroke-width="2.5"/>
-          <circle cx="62" cy="60" r="20" fill="#F2F8FF" stroke="#A9C7E8" stroke-width="2.5"/>
-          <circle cx="82" cy="66" r="15" fill="#E8F2FC" stroke="#A9C7E8" stroke-width="2.5"/>
-          <circle cx="50" cy="66" r="2.6" fill="#3A4A5E"/>
-          <circle cx="70" cy="66" r="2.6" fill="#3A4A5E"/>
-          <path d="M55 73 Q60 78 65 73" stroke="#3A4A5E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          <circle cx="44" cy="70" r="2" fill="#FFB7C5" opacity="0.8"/>
-          <circle cx="76" cy="70" r="2" fill="#FFB7C5" opacity="0.8"/>
-          <g stroke="#7FB8E8" stroke-width="2.4" stroke-linecap="round">
-            <line x1="40" y1="90" x2="40" y2="100"/>
-            <line x1="55" y1="92" x2="55" y2="104"/>
-            <line x1="72" y1="90" x2="72" y2="100"/>
-            <line x1="86" y1="92" x2="86" y2="102"/>
+          <ellipse cx="60" cy="70" rx="34" ry="17" fill="#E8F2FC" stroke="#A9C7E8" stroke-width="2.5"/>
+          <circle cx="40" cy="64" r="16" fill="#E8F2FC" stroke="#A9C7E8" stroke-width="2.5"/>
+          <circle cx="62" cy="58" r="20" fill="#F2F8FF" stroke="#A9C7E8" stroke-width="2.5"/>
+          <circle cx="82" cy="64" r="15" fill="#E8F2FC" stroke="#A9C7E8" stroke-width="2.5"/>
+          <circle cx="50" cy="64" r="2.6" fill="#3A4A5E"/>
+          <circle cx="70" cy="64" r="2.6" fill="#3A4A5E"/>
+          <path d="M55 71 Q60 76 65 71" stroke="#3A4A5E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <circle cx="44" cy="68" r="2" fill="#FFB7C5" opacity="0.8"/>
+          <circle cx="76" cy="68" r="2" fill="#FFB7C5" opacity="0.8"/>
+          <!-- Снежинки: звёздочки из линий -->
+          <g stroke="#7FB8E8" stroke-width="2.2" stroke-linecap="round">
+            <g transform="translate(42,96)">
+              <line x1="0" y1="-6" x2="0" y2="6"/>
+              <line x1="-5.2" y1="-3" x2="5.2" y2="3"/>
+              <line x1="-5.2" y1="3" x2="5.2" y2="-3"/>
+            </g>
+            <g transform="translate(60,102)">
+              <line x1="0" y1="-5" x2="0" y2="5"/>
+              <line x1="-4.3" y1="-2.5" x2="4.3" y2="2.5"/>
+              <line x1="-4.3" y1="2.5" x2="4.3" y2="-2.5"/>
+            </g>
+            <g transform="translate(78,96)">
+              <line x1="0" y1="-6" x2="0" y2="6"/>
+              <line x1="-5.2" y1="-3" x2="5.2" y2="3"/>
+              <line x1="-5.2" y1="3" x2="5.2" y2="-3"/>
+            </g>
           </g>
           <g fill="#BFE0FF">
-            <circle cx="40" cy="102" r="2"/><circle cx="55" cy="106" r="2"/>
-            <circle cx="72" cy="102" r="2"/><circle cx="86" cy="104" r="2"/>
+            <circle cx="30" cy="88" r="1.8"/><circle cx="50" cy="108" r="1.8"/>
+            <circle cx="70" cy="108" r="1.8"/><circle cx="90" cy="88" r="1.8"/>
           </g>
         </svg>`;
       }
 
+      // ДОЖДЬ / ЛИВЕНЬ / МОРОСЬ — облачко с капельками
       if ((weatherCode >= 51 && weatherCode <= 67) || (weatherCode >= 80 && weatherCode <= 82)) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
           <ellipse cx="60" cy="70" rx="34" ry="18" fill="#C9D6E3" stroke="#8FA8C4" stroke-width="2.5"/>
@@ -511,6 +524,7 @@
         </svg>`;
       }
 
+      // ГРОЗА — тучка с молнией
       if (weatherCode >= 95) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
           <ellipse cx="60" cy="68" rx="34" ry="18" fill="#8E9BB5" stroke="#5C6A85" stroke-width="2.5"/>
@@ -524,6 +538,43 @@
         </svg>`;
       }
 
+      // ТУМАН — облачко с полосками тумана и прищуренными глазками
+      if (weatherCode === 45 || weatherCode === 48) {
+        return `<svg viewBox="0 0 120 120" class="mascot-svg">
+          <ellipse cx="60" cy="62" rx="32" ry="16" fill="#D6DEE8" stroke="#9AA8BA" stroke-width="2.5"/>
+          <circle cx="42" cy="57" r="14" fill="#D6DEE8" stroke="#9AA8BA" stroke-width="2.5"/>
+          <circle cx="62" cy="52" r="17" fill="#E2E8F0" stroke="#9AA8BA" stroke-width="2.5"/>
+          <circle cx="80" cy="57" r="13" fill="#D6DEE8" stroke="#9AA8BA" stroke-width="2.5"/>
+          <!-- Прищуренные глазки -->
+          <path d="M46 58 Q50 55 54 58" stroke="#3A4A5E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M66 58 Q70 55 74 58" stroke="#3A4A5E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M54 66 Q60 69 66 66" stroke="#3A4A5E" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <!-- Полоски тумана -->
+          <g stroke="#A9B6C7" stroke-width="3" stroke-linecap="round" opacity="0.9">
+            <line x1="24" y1="84" x2="96" y2="84"/>
+            <line x1="32" y1="92" x2="88" y2="92"/>
+            <line x1="40" y1="100" x2="80" y2="100"/>
+          </g>
+        </svg>`;
+      }
+
+      // ПАСМУРНО — плотное серое облачко с лёгкой грустинкой
+      if (weatherCode === 3) {
+        return `<svg viewBox="0 0 120 120" class="mascot-svg">
+          <ellipse cx="60" cy="68" rx="34" ry="18" fill="#A9B6C7" stroke="#7C8B9E" stroke-width="2.5"/>
+          <circle cx="40" cy="62" r="16" fill="#A9B6C7" stroke="#7C8B9E" stroke-width="2.5"/>
+          <circle cx="62" cy="56" r="20" fill="#B8C4D3" stroke="#7C8B9E" stroke-width="2.5"/>
+          <circle cx="82" cy="62" r="15" fill="#A9B6C7" stroke="#7C8B9E" stroke-width="2.5"/>
+          <circle cx="50" cy="62" r="2.6" fill="#2B3A4E"/>
+          <circle cx="70" cy="62" r="2.6" fill="#2B3A4E"/>
+          <!-- Лёгкая грустинка -->
+          <path d="M54 73 Q60 68 66 73" stroke="#2B3A4E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <circle cx="44" cy="66" r="2" fill="#C9A9B8" opacity="0.7"/>
+          <circle cx="76" cy="66" r="2" fill="#C9A9B8" opacity="0.7"/>
+        </svg>`;
+      }
+
+      // НОЧЬ — облачко с луной и звёздами
       if (isNight) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
           <ellipse cx="60" cy="74" rx="32" ry="16" fill="#3A4A72" stroke="#7C8DB8" stroke-width="2.5"/>
@@ -542,6 +593,7 @@
         </svg>`;
       }
 
+      // ПЕРЕМЕННАЯ ОБЛАЧНОСТЬ — солнышко выглядывает из-за облачка
       if (weatherCode === 1 || weatherCode === 2) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
           <circle cx="78" cy="42" r="18" fill="#FFD93D" stroke="#F0A93A" stroke-width="2.5"/>
@@ -563,6 +615,7 @@
         </svg>`;
       }
 
+      // ЯСНО / ДЕНЬ — солнышко с лучиками
       return `<svg viewBox="0 0 120 120" class="mascot-svg">
         <g stroke="#F0A93A" stroke-width="4" stroke-linecap="round">
           <line x1="60" y1="8" x2="60" y2="20"/>
@@ -583,14 +636,40 @@
       </svg>`;
     }
 
+    // ========== СОВЕТЫ С УЧЁТОМ ПОГОДЫ, ТЕМПЕРАТУРЫ И ВРЕМЕНИ СУТОК ==========
     function getCozyTip(weatherCode, isNight, tempC) {
-      if (weatherCode >= 71 && weatherCode <= 77) return 'На улице снег — надень тёплые варежки и слепи снеговика ⛄';
+      // 1) Опасные/мокрые явления — сначала
+      if (weatherCode >= 95) {
+        return 'Гроза! Лучше остаться дома, заварить чай и посмотреть любимый фильм ⛈️';
+      }
+      if ((weatherCode >= 71 && weatherCode <= 77) || weatherCode === 85 || weatherCode === 86) {
+        return tempC <= -10
+          ? 'Снег и мороз — одевайся потеплее, варежки и шарф обязательны ⛄'
+          : 'На улице снег — надень тёплые варежки и слепи снеговика ⛄';
+      }
       if ((weatherCode >= 51 && weatherCode <= 67) || (weatherCode >= 80 && weatherCode <= 82)) {
         return 'Дождик! Возьми любимый зонтик и завари горячий какао ☕';
       }
+      if (weatherCode === 45 || weatherCode === 48) {
+        return 'Туман — будь внимателен на дороге, а дома зажги тёплый свет 🌫️';
+      }
+      if (weatherCode === 3) {
+        return tempC < 0
+          ? 'Пасмурно и морозно — согрейся горячим чаем и надень шапку ☕'
+          : 'Пасмурно, но это не повод грустить — согрейся горячим чаем ☕';
+      }
+
+      // 2) Ночь (если ясно/переменно) — уютный вечер
+      if (isNight) {
+        return tempC < 5
+          ? 'Ночь и прохладно — укутайся в плед и зажги гирлянду ✨'
+          : 'Укутайся в плед и зажги гирлянду ✨';
+      }
+
+      // 3) Ясно / переменная облачность — по температуре
       if (tempC <= -15) return 'Мороз крепчает — шапка, шарф и тёплые перчатки обязательны 🧣';
       if (tempC <= -5) return 'На улице морозно — оденься потеплее и не забудь варежки 🧤';
-      if (tempC < 5) return 'Прохладно — тёплый свитер и горячий чай согреют 🍵';
+      if (tempC < 5) return 'Солнечно, но прохладно — тёплый свитер и горячий чай согреют 🍵';
       if (tempC < 15) return 'Свежо — куртка и любимый шарф придутся кстати 🧥';
       if (tempC < 22) return 'Приятная прохлада — идеально для прогулки в лёгкой куртке 🍃';
       if (tempC < 28) return 'Тепло и уютно — отличный день для прогулки и мороженого 🍦';
@@ -793,7 +872,6 @@
       mascotArea.innerHTML = getMascotSVG(currentWeatherCode, isNight || currentIsNight);
     });
 
-    // Быстрый тест — разные погоды
     document.querySelectorAll('.test-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const test = btn.dataset.test;
