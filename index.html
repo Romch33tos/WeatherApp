@@ -15,31 +15,31 @@
 
   <style>
     :root {
-      /* Дневная палитра — лавандово-мятная */
-      --bg-day-1: #d9f0ff;
-      --bg-day-2: #dff7ec;
-      --bg-rain-1: #c9d6e3;
-      --bg-rain-2: #e8eef5;
-      --bg-snow-1: #eaf3fc;
-      --bg-snow-2: #ffffff;
+      /* Дневная палитра — приглушённая лавандово-мятная */
+      --bg-day-1: #b9d9ee;
+      --bg-day-2: #c3e6d9;
+      --bg-rain-1: #b3c2d4;
+      --bg-rain-2: #d6e0ea;
+      --bg-snow-1: #d4e2f0;
+      --bg-snow-2: #eef4fa;
       --bg-night-1: #111a33;
       --bg-night-2: #26365e;
 
       --text-main: #1f2a3a;
-      --text-soft: #5a6b80;
+      --text-soft: #4f6076;
       --text-night: #eef3fb;
       --text-night-soft: #b9c7de;
 
-      --card: rgba(255, 255, 255, 0.58);
-      --card-border: rgba(255, 255, 255, 0.9);
+      --card: rgba(255, 255, 255, 0.5);
+      --card-border: rgba(255, 255, 255, 0.75);
       --card-night: rgba(38, 54, 94, 0.55);
       --card-night-border: rgba(255, 255, 255, 0.16);
 
-      --accent: #5ec9b8;
-      --accent-strong: #3fb3a1;
-      --accent-soft: #c9f2ea;
-      --tip-bg: rgba(255, 244, 214, 0.9);
-      --tip-border: #ffb26b;
+      --accent: #4bb9a7;
+      --accent-strong: #339c8b;
+      --accent-soft: #b8e8df;
+      --tip-bg: rgba(255, 240, 205, 0.92);
+      --tip-border: #e8a05a;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Nunito', sans-serif; }
@@ -55,12 +55,12 @@
 
     .app-container {
       max-width: 900px; width: 100%;
-      background: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.42);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-radius: 48px;
       padding: 24px 20px;
-      box-shadow: 0 25px 45px -18px rgba(31, 42, 58, 0.28), inset 0 1px 4px rgba(255, 255, 255, 0.85);
+      box-shadow: 0 25px 45px -18px rgba(31, 42, 58, 0.3), inset 0 1px 4px rgba(255, 255, 255, 0.75);
       border: 1px solid var(--card-border);
       transition: background 0.4s, box-shadow 0.4s, border-color 0.4s;
     }
@@ -74,55 +74,55 @@
 
     .search-wrapper {
       flex: 2 1 220px; display: flex;
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.72);
       border-radius: 40px; padding: 4px 4px 4px 18px;
       border: 1px solid var(--card-border);
-      box-shadow: 0 4px 12px rgba(31, 42, 58, 0.06);
+      box-shadow: 0 4px 12px rgba(31, 42, 58, 0.08);
     }
     body.night .search-wrapper { background: rgba(255, 255, 255, 0.12); border-color: var(--card-night-border); }
-    .search-wrapper i { color: #8fa0b5; align-self: center; margin-right: 8px; }
+    .search-wrapper i { color: #7e90a6; align-self: center; margin-right: 8px; }
     .search-wrapper input {
       flex: 1; border: none; background: transparent;
       padding: 12px 0; font-size: 1rem; font-weight: 600;
       color: var(--text-main); outline: none;
     }
     body.night .search-wrapper input { color: var(--text-night); }
-    .search-wrapper input::placeholder { color: #a9b8c9; font-weight: 400; }
+    .search-wrapper input::placeholder { color: #9fb0c2; font-weight: 400; }
 
     .search-wrapper button {
       background: var(--accent); border: none; border-radius: 40px;
-      padding: 10px 20px; font-weight: 700; color: #0f3a34;
+      padding: 10px 20px; font-weight: 700; color: #0d3530;
       cursor: pointer; transition: 0.2s;
-      box-shadow: 0 4px 10px rgba(94, 201, 184, 0.45);
+      box-shadow: 0 4px 10px rgba(75, 185, 167, 0.4);
       white-space: nowrap;
     }
     .search-wrapper button:hover { background: var(--accent-strong); transform: scale(1.03); color: #fff; }
 
     .geo-btn {
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.72);
       border: 1px solid var(--card-border);
       border-radius: 40px; width: 48px; height: 48px;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; transition: 0.2s;
-      font-size: 1.3rem; color: #6b7d93;
-      box-shadow: 0 4px 12px rgba(31, 42, 58, 0.06);
+      font-size: 1.3rem; color: #5f7288;
+      box-shadow: 0 4px 12px rgba(31, 42, 58, 0.08);
     }
     body.night .geo-btn {
       background: rgba(255, 255, 255, 0.12);
       border-color: var(--card-night-border);
       color: var(--text-night-soft);
     }
-    .geo-btn:hover { background: var(--accent-soft); color: #0f3a34; }
+    .geo-btn:hover { background: var(--accent-soft); color: #0d3530; }
 
     .unit-toggle, .theme-toggle {
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.62);
       border: 1px solid var(--card-border);
       border-radius: 40px; padding: 10px 16px;
       font-weight: 700; color: #2b3a4d;
       cursor: pointer; display: flex; align-items: center; gap: 6px;
       transition: 0.2s;
     }
-    .unit-toggle:hover, .theme-toggle:hover { background: var(--accent-soft); color: #0f3a34; }
+    .unit-toggle:hover, .theme-toggle:hover { background: var(--accent-soft); color: #0d3530; }
     body.night .unit-toggle, body.night .theme-toggle {
       background: rgba(255, 255, 255, 0.12);
       color: var(--text-night);
@@ -133,7 +133,7 @@
     .quick-cities { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
     .quick-cities span { font-size: 0.9rem; font-weight: 600; opacity: 0.75; margin-right: 4px; }
     .city-chip {
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.62);
       border: 1px solid var(--card-border);
       border-radius: 30px; padding: 6px 16px;
       font-weight: 600; font-size: 0.9rem;
@@ -145,7 +145,7 @@
       color: var(--text-night);
       border-color: var(--card-night-border);
     }
-    .city-chip:hover { background: var(--accent-soft); transform: translateY(-2px); color: #0f3a34; }
+    .city-chip:hover { background: var(--accent-soft); transform: translateY(-2px); color: #0d3530; }
 
     .main-card {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
@@ -153,7 +153,7 @@
       backdrop-filter: blur(12px);
       border-radius: 36px; padding: 24px 28px; margin-bottom: 20px;
       border: 1px solid var(--card-border);
-      box-shadow: 0 12px 26px -12px rgba(31, 42, 58, 0.18);
+      box-shadow: 0 12px 26px -12px rgba(31, 42, 58, 0.22);
     }
     body.night .main-card { background: var(--card-night); border-color: var(--card-night-border); }
 
@@ -175,11 +175,10 @@
     }
     body.night .weather-desc { color: var(--text-night-soft); }
 
-    /* Маскот */
     .mascot-area {
       position: relative; width: 140px; height: 140px;
       display: flex; align-items: center; justify-content: center;
-      filter: drop-shadow(0 12px 15px rgba(31, 42, 58, 0.18));
+      filter: drop-shadow(0 12px 15px rgba(31, 42, 58, 0.2));
       animation: float 5s ease-in-out infinite;
     }
     @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
@@ -193,15 +192,15 @@
       border-radius: 28px; padding: 18px 24px; margin: 8px 0 22px 0;
       border-left: 8px solid var(--tip-border);
       display: flex; align-items: center; gap: 12px;
-      font-weight: 600; color: #4a3a2a;
-      box-shadow: 0 10px 20px -12px rgba(31, 42, 58, 0.2);
+      font-weight: 600; color: #463424;
+      box-shadow: 0 10px 20px -12px rgba(31, 42, 58, 0.22);
     }
     body.night .cozy-tip {
       background: rgba(58, 66, 100, 0.7);
-      border-left-color: #ffb26b;
+      border-left-color: #e8a05a;
       color: #e8eefb;
     }
-    .cozy-tip i { font-size: 1.6rem; color: #e08a3c; }
+    .cozy-tip i { font-size: 1.6rem; color: #c97a2e; }
 
     .section-title {
       font-weight: 700; font-size: 1.1rem;
@@ -224,12 +223,12 @@
       border-radius: 30px; padding: 14px 10px; min-width: 86px;
       text-align: center;
       border: 1px solid var(--card-border);
-      box-shadow: 0 6px 14px -10px rgba(31, 42, 58, 0.2);
+      box-shadow: 0 6px 14px -10px rgba(31, 42, 58, 0.22);
       transition: 0.2s;
     }
     body.night .hour-card { background: var(--card-night); border-color: var(--card-night-border); }
     .hour-card:hover { transform: translateY(-3px); }
-    .hour-card .wi { font-size: 2rem; margin: 6px 0; display: block; color: #e8a53a; }
+    .hour-card .wi { font-size: 2rem; margin: 6px 0; display: block; color: #d9922f; }
     body.night .hour-card .wi { color: #8fb3ff; }
     .hour-temp { font-weight: 800; font-size: 1.2rem; }
     body.night .hour-temp { color: var(--text-night); }
@@ -246,7 +245,7 @@
     body.night .daily-item { background: var(--card-night); border-color: var(--card-night-border); }
     .daily-day { font-weight: 700; width: 70px; }
     body.night .daily-day { color: var(--text-night); }
-    .daily-icon { font-size: 1.9rem; width: 50px; text-align: center; color: #e8a53a; }
+    .daily-icon { font-size: 1.9rem; width: 50px; text-align: center; color: #d9922f; }
     body.night .daily-icon { color: #8fb3ff; }
     .daily-temps { display: flex; align-items: center; gap: 12px; font-weight: 600; flex: 1; justify-content: flex-end; }
     body.night .daily-temps { color: var(--text-night); }
@@ -259,13 +258,13 @@
       border-radius: 30px; padding: 16px 18px;
       display: flex; align-items: center; gap: 14px;
       border: 1px solid var(--card-border);
-      box-shadow: 0 6px 14px -10px rgba(31, 42, 58, 0.2);
+      box-shadow: 0 6px 14px -10px rgba(31, 42, 58, 0.22);
     }
     body.night .detail-card { background: var(--card-night); border-color: var(--card-night-border); }
     .detail-icon { font-size: 2rem; color: var(--accent-strong); }
     body.night .detail-icon { color: #7fd8c8; }
     .detail-info h4 {
-      font-size: 0.8rem; font-weight: 600; opacity: 0.7;
+      font-size: 0.8rem; font-weight: 600; opacity: 0.75;
       text-transform: uppercase; letter-spacing: 0.5px;
     }
     body.night .detail-info h4 { color: var(--text-night-soft); }
@@ -275,16 +274,17 @@
     .test-panel {
       display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
       margin-top: 22px; padding-top: 16px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.8);
+      border-top: 1px dashed rgba(255, 255, 255, 0.75);
       justify-content: center;
     }
     body.night .test-panel { border-top-color: rgba(255, 255, 255, 0.18); }
     .test-panel span { font-weight: 600; font-size: 0.9rem; opacity: 0.75; margin-right: 6px; }
     .test-btn {
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.62);
       border: 1px solid var(--card-border);
-      border-radius: 40px; padding: 8px 18px;
-      font-weight: 700; cursor: pointer; transition: 0.2s;
+      border-radius: 40px; padding: 7px 14px;
+      font-weight: 700; font-size: 0.85rem;
+      cursor: pointer; transition: 0.2s;
       display: flex; align-items: center; gap: 6px;
       color: var(--text-main);
     }
@@ -293,7 +293,7 @@
       color: var(--text-night);
       border-color: var(--card-night-border);
     }
-    .test-btn:hover { background: var(--accent-soft); transform: scale(1.03); color: #0f3a34; }
+    .test-btn:hover { background: var(--accent-soft); transform: scale(1.03); color: #0d3530; }
 
     @media (max-width: 600px) {
       .app-container { padding: 18px 14px; border-radius: 34px; }
@@ -305,6 +305,7 @@
       .detail-icon { font-size: 1.6rem; }
       .detail-info p { font-size: 1.05rem; }
       .city-chip { padding: 6px 12px; font-size: 0.82rem; }
+      .test-btn { padding: 6px 11px; font-size: 0.78rem; }
     }
 
     body.night::before {
@@ -387,7 +388,12 @@
     <div class="test-panel">
       <span>Быстрый тест:</span>
       <button class="test-btn" data-test="sun"><i class="fas fa-sun"></i> Солнце</button>
+      <button class="test-btn" data-test="partly"><i class="fas fa-cloud-sun"></i> Переменная</button>
+      <button class="test-btn" data-test="cloudy"><i class="fas fa-cloud"></i> Пасмурно</button>
+      <button class="test-btn" data-test="fog"><i class="fas fa-smog"></i> Туман</button>
+      <button class="test-btn" data-test="drizzle"><i class="fas fa-cloud-sun-rain"></i> Морось</button>
       <button class="test-btn" data-test="rain"><i class="fas fa-cloud-rain"></i> Дождь</button>
+      <button class="test-btn" data-test="storm"><i class="fas fa-bolt"></i> Гроза</button>
       <button class="test-btn" data-test="snow"><i class="fas fa-snowflake"></i> Снег</button>
       <button class="test-btn" data-test="night"><i class="fas fa-moon"></i> Ночь</button>
     </div>
@@ -424,7 +430,6 @@
     const uvIndexEl = document.getElementById('uvIndex');
     const sunTimeEl = document.getElementById('sunTime');
 
-    // Описание погоды: первое слово с заглавной, остальные — строчные
     function weatherCodeToDesc(code) {
       const map = {
         0: 'Ясно', 1: 'Преимущественно ясно', 2: 'Переменная облачность', 3: 'Пасмурно',
@@ -439,12 +444,9 @@
         95: 'Гроза', 96: 'Гроза с градом', 99: 'Гроза с градом'
       };
       const raw = map[code] || 'Облачно';
-      // Первое слово — с заглавной, остальные — строчные
       const parts = raw.split(' ');
       parts[0] = parts[0].charAt(0).toUpperCase() + parts[0].slice(1).toLowerCase();
-      for (let i = 1; i < parts.length; i++) {
-        parts[i] = parts[i].toLowerCase();
-      }
+      for (let i = 1; i < parts.length; i++) parts[i] = parts[i].toLowerCase();
       return parts.join(' ');
     }
 
@@ -465,7 +467,6 @@
 
     // ========== МАСКОТЫ: облачко и солнышко ==========
     function getMascotSVG(weatherCode, isNight) {
-      // СНЕГ — облачко со снежинками
       if ((weatherCode >= 71 && weatherCode <= 77) || weatherCode === 85 || weatherCode === 86) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
           <ellipse cx="60" cy="72" rx="34" ry="18" fill="#E8F2FC" stroke="#A9C7E8" stroke-width="2.5"/>
@@ -490,7 +491,6 @@
         </svg>`;
       }
 
-      // ДОЖДЬ / ЛИВЕНЬ — облачко с капельками
       if ((weatherCode >= 51 && weatherCode <= 67) || (weatherCode >= 80 && weatherCode <= 82)) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
           <ellipse cx="60" cy="70" rx="34" ry="18" fill="#C9D6E3" stroke="#8FA8C4" stroke-width="2.5"/>
@@ -511,7 +511,6 @@
         </svg>`;
       }
 
-      // ГРОЗА — тучка с молнией
       if (weatherCode >= 95) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
           <ellipse cx="60" cy="68" rx="34" ry="18" fill="#8E9BB5" stroke="#5C6A85" stroke-width="2.5"/>
@@ -525,7 +524,6 @@
         </svg>`;
       }
 
-      // НОЧЬ — облачко с луной и звёздами
       if (isNight) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
           <ellipse cx="60" cy="74" rx="32" ry="16" fill="#3A4A72" stroke="#7C8DB8" stroke-width="2.5"/>
@@ -538,14 +536,12 @@
           <circle cx="46" cy="72" r="1.8" fill="#FFB7C5" opacity="0.8"/>
           <circle cx="76" cy="72" r="1.8" fill="#FFB7C5" opacity="0.8"/>
           <circle cx="92" cy="30" r="11" fill="#FDE68A"/>
-          <circle cx="97" cy="26" r="10" fill="#46588A" opacity="0.0"/>
           <circle cx="24" cy="34" r="1.8" fill="#FDE68A"/>
           <circle cx="98" cy="52" r="1.4" fill="#FDE68A"/>
           <circle cx="16" cy="56" r="1.4" fill="#FDE68A"/>
         </svg>`;
       }
 
-      // ПЕРЕМЕННАЯ ОБЛАЧНОСТЬ — солнышко выглядывает из-за облачка
       if (weatherCode === 1 || weatherCode === 2) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
           <circle cx="78" cy="42" r="18" fill="#FFD93D" stroke="#F0A93A" stroke-width="2.5"/>
@@ -567,7 +563,6 @@
         </svg>`;
       }
 
-      // ЯСНО / ДЕНЬ — солнышко с лучиками
       return `<svg viewBox="0 0 120 120" class="mascot-svg">
         <g stroke="#F0A93A" stroke-width="4" stroke-linecap="round">
           <line x1="60" y1="8" x2="60" y2="20"/>
@@ -608,11 +603,11 @@
       if (isNight) {
         gradient = 'linear-gradient(145deg, #111a33 0%, #26365e 100%)';
       } else if ((weatherCode >= 51 && weatherCode <= 67) || (weatherCode >= 80 && weatherCode <= 82)) {
-        gradient = 'linear-gradient(145deg, #c9d6e3 0%, #e8eef5 100%)';
+        gradient = 'linear-gradient(145deg, #b3c2d4 0%, #d6e0ea 100%)';
       } else if (weatherCode >= 71 && weatherCode <= 77) {
-        gradient = 'linear-gradient(145deg, #eaf3fc 0%, #ffffff 100%)';
+        gradient = 'linear-gradient(145deg, #d4e2f0 0%, #eef4fa 100%)';
       } else {
-        gradient = 'linear-gradient(145deg, #d9f0ff 0%, #dff7ec 100%)';
+        gradient = 'linear-gradient(145deg, #b9d9ee 0%, #c3e6d9 100%)';
       }
       document.body.style.background = gradient;
     }
@@ -798,14 +793,23 @@
       mascotArea.innerHTML = getMascotSVG(currentWeatherCode, isNight || currentIsNight);
     });
 
+    // Быстрый тест — разные погоды
     document.querySelectorAll('.test-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const test = btn.dataset.test;
         let code = 0, night = false, temp = 22;
-        if (test === 'sun') { code = 0; night = false; temp = 24; }
-        else if (test === 'rain') { code = 61; night = false; temp = 14; }
-        else if (test === 'snow') { code = 71; night = false; temp = -6; }
-        else if (test === 'night') { code = 0; night = true; temp = 12; }
+
+        switch (test) {
+          case 'sun':      code = 0;  night = false; temp = 24; break;
+          case 'partly':   code = 2;  night = false; temp = 20; break;
+          case 'cloudy':   code = 3;  night = false; temp = 16; break;
+          case 'fog':      code = 45; night = false; temp = 10; break;
+          case 'drizzle':  code = 53; night = false; temp = 12; break;
+          case 'rain':     code = 63; night = false; temp = 14; break;
+          case 'storm':    code = 95; night = false; temp = 18; break;
+          case 'snow':     code = 73; night = false; temp = -6; break;
+          case 'night':    code = 0;  night = true;  temp = 12; break;
+        }
 
         currentWeatherCode = code;
         currentIsNight = night;
