@@ -39,6 +39,8 @@
       --accent-soft: #b8e8df;
       --tip-bg: rgba(255, 240, 205, 0.92);
       --tip-border: #e8a05a;
+      --icon-day: #3d8fb8;
+      --icon-night: #8fb3ff;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Nunito', sans-serif; }
@@ -129,22 +131,31 @@
     }
     body.night .unit-toggle:hover, body.night .theme-toggle:hover { background: rgba(255, 255, 255, 0.2); }
 
+    /* Быстрые города — теперь читаются в обеих темах */
     .quick-cities { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
-    .quick-cities span { font-size: 0.9rem; font-weight: 600; opacity: 0.75; margin-right: 4px; }
+    .quick-cities span {
+      font-size: 0.9rem; font-weight: 700;
+      color: var(--text-soft);
+      margin-right: 4px;
+    }
+    body.night .quick-cities span { color: var(--text-night-soft); }
     .city-chip {
-      background: rgba(255, 255, 255, 0.62);
+      background: rgba(255, 255, 255, 0.72);
       border: 1px solid var(--card-border);
       border-radius: 30px; padding: 6px 16px;
-      font-weight: 600; font-size: 0.9rem;
+      font-weight: 700; font-size: 0.9rem;
       cursor: pointer; transition: 0.2s;
       color: var(--text-main);
+      box-shadow: 0 3px 8px rgba(31, 42, 58, 0.08);
     }
     body.night .city-chip {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.16);
       color: var(--text-night);
-      border-color: var(--card-night-border);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
     }
     .city-chip:hover { background: var(--accent-soft); transform: translateY(-2px); color: #0d3530; }
+    body.night .city-chip:hover { background: rgba(75, 185, 167, 0.35); color: #fff; }
 
     .main-card {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
@@ -185,12 +196,13 @@
     @keyframes pulse { 0% { transform: scale(1); } 100% { transform: scale(1.05); } }
     .mascot-svg svg { width: 100%; height: 100%; overflow: visible; }
 
+    /* Совет с волшебным шариком */
     .cozy-tip {
       background: var(--tip-bg);
       backdrop-filter: blur(8px);
       border-radius: 28px; padding: 18px 24px; margin: 8px 0 22px 0;
       border-left: 8px solid var(--tip-border);
-      display: flex; align-items: center; gap: 12px;
+      display: flex; align-items: center; gap: 14px;
       font-weight: 600; color: #463424;
       box-shadow: 0 10px 20px -12px rgba(31, 42, 58, 0.22);
     }
@@ -199,7 +211,13 @@
       border-left-color: #e8a05a;
       color: #e8eefb;
     }
-    .cozy-tip i { font-size: 1.6rem; color: #c97a2e; }
+    .tip-icon {
+      flex: 0 0 54px;
+      width: 54px; height: 54px;
+      display: flex; align-items: center; justify-content: center;
+      filter: drop-shadow(0 4px 6px rgba(31, 42, 58, 0.18));
+    }
+    .tip-icon svg { width: 100%; height: 100%; overflow: visible; }
 
     .section-title {
       font-weight: 700; font-size: 1.1rem;
@@ -227,8 +245,8 @@
     }
     body.night .hour-card { background: var(--card-night); border-color: var(--card-night-border); }
     .hour-card:hover { transform: translateY(-3px); }
-    .hour-card .wi { font-size: 2rem; margin: 6px 0; display: block; color: #d9922f; }
-    body.night .hour-card .wi { color: #8fb3ff; }
+    .hour-card .wi { font-size: 2rem; margin: 6px 0; display: block; color: var(--icon-day); }
+    body.night .hour-card .wi { color: var(--icon-night); }
     .hour-temp { font-weight: 800; font-size: 1.2rem; }
     body.night .hour-temp { color: var(--text-night); }
     .hour-time { font-size: 0.75rem; opacity: 0.7; font-weight: 600; }
@@ -244,8 +262,11 @@
     body.night .daily-item { background: var(--card-night); border-color: var(--card-night-border); }
     .daily-day { font-weight: 700; width: 70px; }
     body.night .daily-day { color: var(--text-night); }
-    .daily-icon { font-size: 1.9rem; width: 50px; text-align: center; color: #d9922f; }
-    body.night .daily-icon { color: #8fb3ff; }
+    .daily-icon {
+      font-size: 1.9rem; width: 50px; text-align: center;
+      color: var(--icon-day);
+    }
+    body.night .daily-icon { color: var(--icon-night); }
     .daily-temps { display: flex; align-items: center; gap: 12px; font-weight: 600; flex: 1; justify-content: flex-end; }
     body.night .daily-temps { color: var(--text-night); }
     .min-temp { opacity: 0.6; }
@@ -305,6 +326,7 @@
       .detail-info p { font-size: 1.05rem; }
       .city-chip { padding: 6px 12px; font-size: 0.82rem; }
       .test-btn { padding: 6px 11px; font-size: 0.78rem; }
+      .tip-icon { flex: 0 0 44px; width: 44px; height: 44px; }
     }
 
     body.night::before {
@@ -355,7 +377,7 @@
     </div>
 
     <div class="cozy-tip" id="cozyTip">
-      <i class="fas fa-mug-hot"></i>
+      <div class="tip-icon" id="tipIcon"></div>
       <span id="tipText">Загружаем уютный совет...</span>
     </div>
 
@@ -422,6 +444,7 @@
     const weatherDescEl = document.getElementById('weatherDesc');
     const mascotArea = document.getElementById('mascotArea');
     const tipTextEl = document.getElementById('tipText');
+    const tipIconEl = document.getElementById('tipIcon');
     const hourlyScroll = document.getElementById('hourlyScroll');
     const dailyList = document.getElementById('dailyList');
     const humidityEl = document.getElementById('humidity');
@@ -466,7 +489,6 @@
 
     // ========== МАСКОТЫ ==========
     function getMascotSVG(weatherCode, isNight) {
-      // СНЕГ — облачко со снежинками (не капельками!)
       if ((weatherCode >= 71 && weatherCode <= 77) || weatherCode === 85 || weatherCode === 86) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
           <ellipse cx="60" cy="70" rx="34" ry="17" fill="#E8F2FC" stroke="#A9C7E8" stroke-width="2.5"/>
@@ -478,7 +500,6 @@
           <path d="M55 71 Q60 76 65 71" stroke="#3A4A5E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
           <circle cx="44" cy="68" r="2" fill="#FFB7C5" opacity="0.8"/>
           <circle cx="76" cy="68" r="2" fill="#FFB7C5" opacity="0.8"/>
-          <!-- Снежинки: звёздочки из линий -->
           <g stroke="#7FB8E8" stroke-width="2.2" stroke-linecap="round">
             <g transform="translate(42,96)">
               <line x1="0" y1="-6" x2="0" y2="6"/>
@@ -503,7 +524,6 @@
         </svg>`;
       }
 
-      // ДОЖДЬ / ЛИВЕНЬ / МОРОСЬ — облачко с капельками
       if ((weatherCode >= 51 && weatherCode <= 67) || (weatherCode >= 80 && weatherCode <= 82)) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
           <ellipse cx="60" cy="70" rx="34" ry="18" fill="#C9D6E3" stroke="#8FA8C4" stroke-width="2.5"/>
@@ -524,7 +544,6 @@
         </svg>`;
       }
 
-      // ГРОЗА — тучка с молнией
       if (weatherCode >= 95) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
           <ellipse cx="60" cy="68" rx="34" ry="18" fill="#8E9BB5" stroke="#5C6A85" stroke-width="2.5"/>
@@ -538,18 +557,15 @@
         </svg>`;
       }
 
-      // ТУМАН — облачко с полосками тумана и прищуренными глазками
       if (weatherCode === 45 || weatherCode === 48) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
           <ellipse cx="60" cy="62" rx="32" ry="16" fill="#D6DEE8" stroke="#9AA8BA" stroke-width="2.5"/>
           <circle cx="42" cy="57" r="14" fill="#D6DEE8" stroke="#9AA8BA" stroke-width="2.5"/>
           <circle cx="62" cy="52" r="17" fill="#E2E8F0" stroke="#9AA8BA" stroke-width="2.5"/>
           <circle cx="80" cy="57" r="13" fill="#D6DEE8" stroke="#9AA8BA" stroke-width="2.5"/>
-          <!-- Прищуренные глазки -->
           <path d="M46 58 Q50 55 54 58" stroke="#3A4A5E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
           <path d="M66 58 Q70 55 74 58" stroke="#3A4A5E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
           <path d="M54 66 Q60 69 66 66" stroke="#3A4A5E" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-          <!-- Полоски тумана -->
           <g stroke="#A9B6C7" stroke-width="3" stroke-linecap="round" opacity="0.9">
             <line x1="24" y1="84" x2="96" y2="84"/>
             <line x1="32" y1="92" x2="88" y2="92"/>
@@ -558,7 +574,6 @@
         </svg>`;
       }
 
-      // ПАСМУРНО — плотное серое облачко с лёгкой грустинкой
       if (weatherCode === 3) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
           <ellipse cx="60" cy="68" rx="34" ry="18" fill="#A9B6C7" stroke="#7C8B9E" stroke-width="2.5"/>
@@ -567,14 +582,12 @@
           <circle cx="82" cy="62" r="15" fill="#A9B6C7" stroke="#7C8B9E" stroke-width="2.5"/>
           <circle cx="50" cy="62" r="2.6" fill="#2B3A4E"/>
           <circle cx="70" cy="62" r="2.6" fill="#2B3A4E"/>
-          <!-- Лёгкая грустинка -->
           <path d="M54 73 Q60 68 66 73" stroke="#2B3A4E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
           <circle cx="44" cy="66" r="2" fill="#C9A9B8" opacity="0.7"/>
           <circle cx="76" cy="66" r="2" fill="#C9A9B8" opacity="0.7"/>
         </svg>`;
       }
 
-      // НОЧЬ — облачко с луной и звёздами
       if (isNight) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
           <ellipse cx="60" cy="74" rx="32" ry="16" fill="#3A4A72" stroke="#7C8DB8" stroke-width="2.5"/>
@@ -593,7 +606,6 @@
         </svg>`;
       }
 
-      // ПЕРЕМЕННАЯ ОБЛАЧНОСТЬ — солнышко выглядывает из-за облачка
       if (weatherCode === 1 || weatherCode === 2) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
           <circle cx="78" cy="42" r="18" fill="#FFD93D" stroke="#F0A93A" stroke-width="2.5"/>
@@ -615,7 +627,6 @@
         </svg>`;
       }
 
-      // ЯСНО / ДЕНЬ — солнышко с лучиками
       return `<svg viewBox="0 0 120 120" class="mascot-svg">
         <g stroke="#F0A93A" stroke-width="4" stroke-linecap="round">
           <line x1="60" y1="8" x2="60" y2="20"/>
@@ -636,45 +647,140 @@
       </svg>`;
     }
 
-    // ========== СОВЕТЫ С УЧЁТОМ ПОГОДЫ, ТЕМПЕРАТУРЫ И ВРЕМЕНИ СУТОК ==========
+    // ========== ВОЛШЕБНЫЙ ШАРИК ДЛЯ СОВЕТА ==========
+    function getTipIconSVG(weatherCode, isNight, tempC) {
+      // Выбираем «содержимое» шара и его оттенок
+      let inner = '';
+      let glass = '#FDE68A';      // золотистый
+      let glassStroke = '#D9A83A';
+      let glow = '#FFF4C2';
+
+      if (weatherCode >= 95) {
+        glass = '#C4B5FD'; glassStroke = '#8B7BD8'; glow = '#EDE9FE';
+        inner = `<path d="M50 28 L42 48 L50 48 L44 66 L60 42 L51 42 L58 28 Z" fill="#FFD93D" stroke="#E8A53A" stroke-width="1.6" stroke-linejoin="round"/>`;
+      } else if ((weatherCode >= 51 && weatherCode <= 67) || (weatherCode >= 80 && weatherCode <= 82)) {
+        glass = '#93C5FD'; glassStroke = '#5B93D6'; glow = '#DBEAFE';
+        inner = `<path d="M50 30 C44 40 40 46 40 52 a10 10 0 0 0 20 0 c0-6-4-12-10-22z" fill="#3B82F6" stroke="#1E5FA8" stroke-width="1.6"/>`;
+      } else if ((weatherCode >= 71 && weatherCode <= 77) || weatherCode === 85 || weatherCode === 86) {
+        glass = '#BFDBFE'; glassStroke = '#7EA6D8'; glow = '#EAF3FC';
+        inner = `<g stroke="#3B82F6" stroke-width="2" stroke-linecap="round" transform="translate(50,50)">
+          <line x1="0" y1="-12" x2="0" y2="12"/>
+          <line x1="-10.4" y1="-6" x2="10.4" y2="6"/>
+          <line x1="-10.4" y1="6" x2="10.4" y2="-6"/>
+        </g>`;
+      } else if (weatherCode === 45 || weatherCode === 48) {
+        glass = '#CBD5E1'; glassStroke = '#8A99AD'; glow = '#F1F5F9';
+        inner = `<g stroke="#64748B" stroke-width="2.4" stroke-linecap="round">
+          <line x1="34" y1="42" x2="66" y2="42"/>
+          <line x1="38" y1="50" x2="62" y2="50"/>
+          <line x1="42" y1="58" x2="58" y2="58"/>
+        </g>`;
+      } else if (weatherCode === 3) {
+        glass = '#B8C4D3'; glassStroke = '#7C8B9E'; glow = '#E8EEF5';
+        inner = `<ellipse cx="50" cy="50" rx="18" ry="11" fill="#E2E8F0" stroke="#7C8B9E" stroke-width="1.6"/>
+                 <circle cx="40" cy="46" r="9" fill="#E2E8F0" stroke="#7C8B9E" stroke-width="1.6"/>
+                 <circle cx="54" cy="43" r="10" fill="#EEF2F7" stroke="#7C8B9E" stroke-width="1.6"/>
+                 <circle cx="64" cy="46" r="8" fill="#E2E8F0" stroke="#7C8B9E" stroke-width="1.6"/>`;
+      } else if (isNight) {
+        glass = '#A5B4FC'; glassStroke = '#6D7FD1'; glow = '#E0E7FF';
+        inner = `<circle cx="54" cy="48" r="12" fill="#FDE68A" stroke="#D9A83A" stroke-width="1.6"/>
+                 <circle cx="60" cy="44" r="10" fill="#A5B4FC"/>
+                 <circle cx="38" cy="38" r="1.8" fill="#FDE68A"/>
+                 <circle cx="64" cy="62" r="1.6" fill="#FDE68A"/>
+                 <circle cx="40" cy="60" r="1.4" fill="#FDE68A"/>`;
+      } else if (tempC <= -15 || tempC <= -5) {
+        glass = '#BFDBFE'; glassStroke = '#7EA6D8'; glow = '#EAF3FC';
+        inner = `<g stroke="#3B82F6" stroke-width="2.2" stroke-linecap="round" transform="translate(50,50)">
+          <line x1="0" y1="-13" x2="0" y2="13"/>
+          <line x1="-11.3" y1="-6.5" x2="11.3" y2="6.5"/>
+          <line x1="-11.3" y1="6.5" x2="11.3" y2="-6.5"/>
+        </g>`;
+      } else if (tempC >= 30) {
+        glass = '#FDBA74'; glassStroke = '#D98324'; glow = '#FFF1DC';
+        inner = `<circle cx="50" cy="50" r="13" fill="#FFD93D" stroke="#E8A53A" stroke-width="1.8"/>
+                 <g stroke="#E8A53A" stroke-width="2.2" stroke-linecap="round">
+                   <line x1="50" y1="28" x2="50" y2="33"/>
+                   <line x1="50" y1="67" x2="50" y2="72"/>
+                   <line x1="28" y1="50" x2="33" y2="50"/>
+                   <line x1="67" y1="50" x2="72" y2="50"/>
+                   <line x1="34" y1="34" x2="38" y2="38"/>
+                   <line x1="62" y1="62" x2="66" y2="66"/>
+                   <line x1="66" y1="34" x2="62" y2="38"/>
+                   <line x1="38" y1="62" x2="34" y2="66"/>
+                 </g>`;
+      } else {
+        // Ясно/переменно — солнышко
+        inner = `<circle cx="50" cy="50" r="13" fill="#FFD93D" stroke="#E8A53A" stroke-width="1.8"/>
+                 <g stroke="#E8A53A" stroke-width="2.2" stroke-linecap="round">
+                   <line x1="50" y1="28" x2="50" y2="33"/>
+                   <line x1="50" y1="67" x2="50" y2="72"/>
+                   <line x1="28" y1="50" x2="33" y2="50"/>
+                   <line x1="67" y1="50" x2="72" y2="50"/>
+                   <line x1="34" y1="34" x2="38" y2="38"/>
+                   <line x1="62" y1="62" x2="66" y2="66"/>
+                   <line x1="66" y1="34" x2="62" y2="38"/>
+                   <line x1="38" y1="62" x2="34" y2="66"/>
+                 </g>`;
+      }
+
+      return `<svg viewBox="0 0 100 100">
+        <!-- Подставка -->
+        <ellipse cx="50" cy="88" rx="22" ry="6" fill="#8B6B4A" opacity="0.85"/>
+        <rect x="38" y="78" width="24" height="10" rx="4" fill="#A8845C"/>
+        <!-- Шар -->
+        <circle cx="50" cy="50" r="34" fill="${glass}" stroke="${glassStroke}" stroke-width="2.5"/>
+        <circle cx="50" cy="50" r="34" fill="url(#glassGlow)" opacity="0.0"/>
+        <!-- Внутренний свет -->
+        <circle cx="50" cy="50" r="28" fill="${glow}" opacity="0.55"/>
+        ${inner}
+        <!-- Блик -->
+        <path d="M32 36 Q38 26 48 24" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.85"/>
+        <circle cx="30" cy="44" r="2.5" fill="#FFFFFF" opacity="0.8"/>
+        <!-- Искры -->
+        <g fill="#FFFFFF" opacity="0.9">
+          <circle cx="76" cy="28" r="1.6"/>
+          <circle cx="22" cy="34" r="1.3"/>
+          <circle cx="80" cy="64" r="1.2"/>
+        </g>
+      </svg>`;
+    }
+
+    // ========== СОВЕТЫ (среднее тире) ==========
     function getCozyTip(weatherCode, isNight, tempC) {
-      // 1) Опасные/мокрые явления — сначала
       if (weatherCode >= 95) {
         return 'Гроза! Лучше остаться дома, заварить чай и посмотреть любимый фильм ⛈️';
       }
       if ((weatherCode >= 71 && weatherCode <= 77) || weatherCode === 85 || weatherCode === 86) {
         return tempC <= -10
-          ? 'Снег и мороз — одевайся потеплее, варежки и шарф обязательны ⛄'
-          : 'На улице снег — надень тёплые варежки и слепи снеговика ⛄';
+          ? 'Снег и мороз – одевайся потеплее, варежки и шарф обязательны ⛄'
+          : 'На улице снег – надень тёплые варежки и слепи снеговика ⛄';
       }
       if ((weatherCode >= 51 && weatherCode <= 67) || (weatherCode >= 80 && weatherCode <= 82)) {
         return 'Дождик! Возьми любимый зонтик и завари горячий какао ☕';
       }
       if (weatherCode === 45 || weatherCode === 48) {
-        return 'Туман — будь внимателен на дороге, а дома зажги тёплый свет 🌫️';
+        return 'Туман – будь внимателен на дороге, а дома зажги тёплый свет 🌫️';
       }
       if (weatherCode === 3) {
         return tempC < 0
-          ? 'Пасмурно и морозно — согрейся горячим чаем и надень шапку ☕'
-          : 'Пасмурно, но это не повод грустить — согрейся горячим чаем ☕';
+          ? 'Пасмурно и морозно – согрейся горячим чаем и надень шапку ☕'
+          : 'Пасмурно, но это не повод грустить – согрейся горячим чаем ☕';
       }
 
-      // 2) Ночь (если ясно/переменно) — уютный вечер
       if (isNight) {
         return tempC < 5
-          ? 'Ночь и прохладно — укутайся в плед и зажги гирлянду ✨'
+          ? 'Ночь и прохладно – укутайся в плед и зажги гирлянду ✨'
           : 'Укутайся в плед и зажги гирлянду ✨';
       }
 
-      // 3) Ясно / переменная облачность — по температуре
-      if (tempC <= -15) return 'Мороз крепчает — шапка, шарф и тёплые перчатки обязательны 🧣';
-      if (tempC <= -5) return 'На улице морозно — оденься потеплее и не забудь варежки 🧤';
-      if (tempC < 5) return 'Солнечно, но прохладно — тёплый свитер и горячий чай согреют 🍵';
-      if (tempC < 15) return 'Свежо — куртка и любимый шарф придутся кстати 🧥';
-      if (tempC < 22) return 'Приятная прохлада — идеально для прогулки в лёгкой куртке 🍃';
-      if (tempC < 28) return 'Тепло и уютно — отличный день для прогулки и мороженого 🍦';
+      if (tempC <= -15) return 'Мороз крепчает – шапка, шарф и тёплые перчатки обязательны 🧣';
+      if (tempC <= -5) return 'На улице морозно – оденься потеплее и не забудь варежки 🧤';
+      if (tempC < 5) return 'Солнечно, но прохладно – тёплый свитер и горячий чай согреют 🍵';
+      if (tempC < 15) return 'Свежо – куртка и любимый шарф придутся кстати 🧥';
+      if (tempC < 22) return 'Приятная прохлада – идеально для прогулки в лёгкой куртке 🍃';
+      if (tempC < 28) return 'Тепло и уютно – отличный день для прогулки и мороженого 🍦';
       if (tempC < 34) return 'Жарко! Не забудь головной убор и водичку 💧';
-      return 'Очень жарко — лучше остаться в тени с холодным лимонадом 🍹';
+      return 'Очень жарко – лучше остаться в тени с холодным лимонадом 🍹';
     }
 
     function updateBackground(weatherCode, isNight) {
@@ -717,8 +823,10 @@
       cityNameEl.textContent = currentCity;
       weatherDescEl.textContent = weatherCodeToDesc(currentWeatherCode);
 
-      mascotArea.innerHTML = getMascotSVG(currentWeatherCode, currentIsNight || currentTheme === 'night');
-      tipTextEl.textContent = getCozyTip(currentWeatherCode, currentIsNight || currentTheme === 'night', currentTempC);
+      const nightNow = currentIsNight || currentTheme === 'night';
+      mascotArea.innerHTML = getMascotSVG(currentWeatherCode, nightNow);
+      tipTextEl.textContent = getCozyTip(currentWeatherCode, nightNow, currentTempC);
+      tipIconEl.innerHTML = getTipIconSVG(currentWeatherCode, nightNow, currentTempC);
 
       const now = new Date();
       const hourIndex = now.getHours();
@@ -791,7 +899,7 @@
         }
       }
 
-      updateBackground(currentWeatherCode, currentIsNight || currentTheme === 'night');
+      updateBackground(currentWeatherCode, nightNow);
     }
 
     async function fetchWeather(lat, lon, cityName = null) {
@@ -830,7 +938,7 @@
         }
       } catch (e) {
         console.error(e);
-        alert('Не удалось найти город — проверь соединение.');
+        alert('Не удалось найти город – проверь соединение.');
       }
     }
 
@@ -869,7 +977,9 @@
     themeToggle.addEventListener('click', () => {
       const isNight = !document.body.classList.contains('night');
       setNightTheme(isNight);
-      mascotArea.innerHTML = getMascotSVG(currentWeatherCode, isNight || currentIsNight);
+      const nightNow = isNight || currentIsNight;
+      mascotArea.innerHTML = getMascotSVG(currentWeatherCode, nightNow);
+      tipIconEl.innerHTML = getTipIconSVG(currentWeatherCode, nightNow, currentTempC);
     });
 
     document.querySelectorAll('.test-btn').forEach(btn => {
@@ -898,6 +1008,7 @@
         weatherDescEl.textContent = weatherCodeToDesc(code);
         mascotArea.innerHTML = getMascotSVG(code, night);
         tipTextEl.textContent = getCozyTip(code, night, temp);
+        tipIconEl.innerHTML = getTipIconSVG(code, night, temp);
         setNightTheme(night);
         updateBackground(code, night);
       });
