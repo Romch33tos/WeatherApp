@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#b9d9ee">
   <meta name="description" content="Уютный прогноз погоды с советами и маскотом">
-  <title>Прогноз погоды</title>
+  <title>Уютный прогноз ✨</title>
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='24' cy='24' r='13' fill='%23FFD93D'/%3E%3Cg stroke='%23FFB347' stroke-width='3' stroke-linecap='round'%3E%3Cline x1='24' y1='4' x2='24' y2='9'/%3E%3Cline x1='24' y1='39' x2='24' y2='44'/%3E%3Cline x1='4' y1='24' x2='9' y2='24'/%3E%3Cline x1='39' y1='24' x2='44' y2='24'/%3E%3C/g%3E%3Cpath d='M28 44a12 12 0 0 1 24 0z' fill='%23FFFFFF' stroke='%23A9C7E8' stroke-width='2'/%3E%3C/svg%3E">
 
@@ -15,7 +15,6 @@
   <link rel="preconnect" href="https://geocoding-api.open-meteo.com">
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.10/css/weather-icons.min.css">
 
   <style>
     :root {
@@ -127,6 +126,7 @@
       color: var(--text-night-soft);
     }
     .geo-btn:hover { background: var(--accent-soft); color: #0d3530; }
+    .geo-btn:disabled { opacity: 0.6; cursor: wait; }
 
     .unit-toggle, .theme-toggle {
       background: rgba(255, 255, 255, 0.62);
@@ -181,7 +181,7 @@
     }
     body.night .main-card { background: var(--card-night); border-color: var(--card-night-border); }
 
-    .weather-left { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .weather-left { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
     .city-name { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.5px; color: var(--text-main); word-break: break-word; }
     body.night .city-name { color: var(--text-night); }
 
@@ -192,6 +192,13 @@
     }
     body.night .temp-big { color: var(--text-night); }
     .temp-unit { font-size: 1.8rem; font-weight: 600; opacity: 0.7; }
+
+    .feels-like {
+      font-size: 0.9rem; font-weight: 600;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+    body.night .feels-like { color: var(--text-night-soft); }
 
     .weather-desc {
       font-size: 1.1rem; font-weight: 600;
@@ -263,57 +270,81 @@
     }
     body.night .hour-card { background: var(--card-night); border-color: var(--card-night-border); }
     .hour-card:hover { transform: translateY(-3px); }
-    .hour-card .wi { font-size: 2rem; margin: 6px 0; display: block; color: var(--icon-day); }
-    body.night .hour-card .wi { color: var(--icon-night); }
+    .hour-icon { width: 34px; height: 34px; margin: 6px auto; display: block; }
     .hour-temp { font-weight: 800; font-size: 1.2rem; }
     body.night .hour-temp { color: var(--text-night); }
     .hour-time { font-size: 0.75rem; opacity: 0.7; font-weight: 600; }
     body.night .hour-time { color: var(--text-night-soft); }
 
-    .daily-list { display: flex; flex-direction: column; gap: 10px; margin: 10px 0 20px; }
+    .daily-list { display: flex; flex-direction: column; gap: 12px; margin: 10px 0 20px; }
     .daily-item {
-      display: flex; align-items: center; justify-content: space-between;
       background: var(--card);
-      border-radius: 30px; padding: 10px 20px;
+      border-radius: 30px; padding: 14px 18px;
       border: 1px solid var(--card-border);
-      gap: 8px;
+      box-shadow: 0 6px 14px -10px rgba(31, 42, 58, 0.22);
     }
     body.night .daily-item { background: var(--card-night); border-color: var(--card-night-border); }
+
+    .daily-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px;
+    }
     .daily-day { font-weight: 700; width: 70px; flex-shrink: 0; }
     body.night .daily-day { color: var(--text-night); }
-    .daily-icon {
-      font-size: 1.9rem; width: 50px; text-align: center;
-      color: var(--icon-day);
-      flex-shrink: 0;
-    }
-    body.night .daily-icon { color: var(--icon-night); }
+    .daily-icon { width: 34px; height: 34px; flex-shrink: 0; }
     .daily-temps { display: flex; align-items: center; gap: 12px; font-weight: 600; flex: 1; justify-content: flex-end; min-width: 0; }
     body.night .daily-temps { color: var(--text-night); }
     .min-temp { opacity: 0.6; }
     .max-temp { font-weight: 800; }
 
-    .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 6px; }
+    .daily-parts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.6);
+    }
+    body.night .daily-parts { border-top-color: rgba(255, 255, 255, 0.14); }
+    .day-part {
+      display: flex; align-items: center;
+      gap: 10px;
+      padding: 5px 10px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+    body.night .day-part { background: rgba(255, 255, 255, 0.08); }
+    .day-part-label {
+      font-size: 0.78rem; font-weight: 700;
+      opacity: 0.8; text-transform: uppercase; letter-spacing: 0.3px;
+      width: 56px; flex-shrink: 0;
+    }
+    body.night .day-part-label { color: var(--text-night-soft); }
+    .day-part-icon { width: 24px; height: 24px; flex-shrink: 0; }
+    .day-part-temp { font-weight: 800; font-size: 0.95rem; margin-left: auto; }
+    body.night .day-part-temp { color: var(--text-night); }
+
+    .details-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 6px; }
     .detail-card {
       background: var(--card);
-      border-radius: 30px; padding: 16px 18px;
-      display: flex; align-items: center; gap: 14px;
+      border-radius: 26px; padding: 14px 16px;
+      display: flex; align-items: center; gap: 12px;
       border: 1px solid var(--card-border);
       box-shadow: 0 6px 14px -10px rgba(31, 42, 58, 0.22);
       min-width: 0;
     }
     body.night .detail-card { background: var(--card-night); border-color: var(--card-night-border); }
-    .detail-icon { font-size: 2rem; color: var(--accent-strong); flex-shrink: 0; }
+    .detail-icon { font-size: 1.8rem; color: var(--accent-strong); flex-shrink: 0; }
     body.night .detail-icon { color: #7fd8c8; }
     .detail-info { min-width: 0; }
     .detail-info h4 {
-      font-size: 0.8rem; font-weight: 600; opacity: 0.75;
+      font-size: 0.72rem; font-weight: 600; opacity: 0.75;
       text-transform: uppercase; letter-spacing: 0.5px;
     }
     body.night .detail-info h4 { color: var(--text-night-soft); }
-    .detail-info p { font-size: 1.3rem; font-weight: 800; }
+    .detail-info p { font-size: 1.15rem; font-weight: 800; }
     body.night .detail-info p { color: var(--text-night); }
 
-    /* Убираем hover-эффекты на тач-устройствах */
     @media (hover: none) {
       .search-wrapper button:hover,
       .geo-btn:hover,
@@ -322,7 +353,6 @@
       .hour-card:hover { transform: none; }
     }
 
-    /* Планшеты и телефоны */
     @media (max-width: 700px) {
       body { padding: 10px; padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); padding-bottom: max(10px, env(safe-area-inset-bottom)); }
       .app-container { padding: 18px 14px; border-radius: 34px; }
@@ -340,27 +370,30 @@
 
       .details-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
       .detail-card { padding: 12px; gap: 10px; }
-      .detail-icon { font-size: 1.6rem; }
-      .detail-info p { font-size: 1.05rem; }
+      .detail-icon { font-size: 1.5rem; }
+      .detail-info p { font-size: 1rem; }
 
       .city-chip { padding: 6px 12px; font-size: 0.82rem; }
       .quick-cities span { flex: 1 1 100%; margin-bottom: 2px; }
 
       .hour-card { min-width: 72px; padding: 12px 8px; }
-      .hour-card .wi { font-size: 1.7rem; }
+      .hour-icon { width: 30px; height: 30px; }
       .hour-temp { font-size: 1.05rem; }
 
-      .daily-item { padding: 9px 14px; }
+      .daily-item { padding: 12px 14px; }
       .daily-day { width: 56px; font-size: 0.92rem; }
-      .daily-icon { width: 40px; font-size: 1.6rem; }
+      .daily-icon { width: 28px; height: 28px; }
       .daily-temps { gap: 8px; font-size: 0.95rem; }
+      .day-part { padding: 4px 8px; gap: 8px; }
+      .day-part-label { width: 50px; font-size: 0.72rem; }
+      .day-part-icon { width: 22px; height: 22px; }
+      .day-part-temp { font-size: 0.9rem; }
 
       .cozy-tip { padding: 14px 16px; gap: 10px; align-items: flex-start; border-left-width: 6px; }
       .tip-icon { flex: 0 0 42px; width: 42px; height: 42px; }
       .cozy-tip span { font-size: 0.95rem; line-height: 1.35; }
     }
 
-    /* Очень узкие экраны */
     @media (max-width: 380px) {
       .app-container { padding: 14px 10px; border-radius: 28px; }
       .temp-big { font-size: 3.2rem; }
@@ -373,7 +406,6 @@
       .weather-desc { font-size: 1rem; }
     }
 
-    /* iOS не зумит при фокусе, если font-size >= 16px */
     @media (max-width: 700px) {
       .search-wrapper input { font-size: 16px; }
     }
@@ -406,7 +438,7 @@
     <div class="top-bar">
       <div class="search-wrapper">
         <i class="fas fa-search"></i>
-        <input type="text" id="cityInput" placeholder="Введите город..." value="Москва" aria-label="Город" autocomplete="off">
+        <input type="text" id="cityInput" placeholder="Введите город..." value="Кемерово" aria-label="Город" autocomplete="off">
         <button id="searchBtn" aria-label="Найти город">Найти</button>
       </div>
       <button class="geo-btn" id="geoBtn" title="Определить местоположение" aria-label="Определить местоположение">
@@ -426,8 +458,9 @@
 
     <div class="main-card">
       <div class="weather-left">
-        <div class="city-name" id="cityName">Москва</div>
+        <div class="city-name" id="cityName">Кемерово</div>
         <div class="temp-big" id="tempBig">--<span class="temp-unit">°C</span></div>
+        <div class="feels-like" id="feelsLike">Ощущается как --°</div>
         <div class="weather-desc" id="weatherDesc">Загрузка...</div>
       </div>
       <div class="mascot-area" id="mascotArea"></div>
@@ -454,6 +487,10 @@
         <div class="detail-info"><h4>Ветер</h4><p id="wind">-- м/с</p></div>
       </div>
       <div class="detail-card">
+        <div class="detail-icon"><i class="fas fa-gauge-high"></i></div>
+        <div class="detail-info"><h4>Давление</h4><p id="pressure">-- мм</p></div>
+      </div>
+      <div class="detail-card">
         <div class="detail-icon"><i class="fas fa-sun"></i></div>
         <div class="detail-info"><h4>УФ-индекс</h4><p id="uvIndex">--</p></div>
       </div>
@@ -461,28 +498,32 @@
         <div class="detail-icon"><i class="fas fa-moon"></i></div>
         <div class="detail-info"><h4>Рассвет / Закат</h4><p id="sunTime">-- / --</p></div>
       </div>
+      <div class="detail-card">
+        <div class="detail-icon"><i class="fas fa-hourglass-half"></i></div>
+        <div class="detail-info"><h4>Долгота дня</h4><p id="dayLength">-- ч -- мин</p></div>
+      </div>
     </div>
   </div>
 
   <script>
     const API_URL = 'https://api.open-meteo.com/v1/forecast';
     const GEO_URL = 'https://geocoding-api.open-meteo.com/v1/search';
-    const CACHE_TTL = 10 * 60 * 1000; // 10 минут
+    const CACHE_TTL = 10 * 60 * 1000;
     const FETCH_TIMEOUT = 10000;
+    const HPA_TO_MMHG = 0.75006;
 
     let currentTempC = 0;
+    let currentFeelsC = null;
     let currentUnit = 'C';
-    let currentCity = 'Москва';
-    let currentLat = 55.7558;
-    let currentLon = 37.6173;
+    let currentCity = 'Кемерово';
+    let currentLat = 55.3547;
+    let currentLon = 86.0873;
     let currentWeatherCode = 0;
     let currentIsNight = false;
     let currentTheme = 'light';
     let lastWeatherData = null;
 
-    // Кэш погоды по координатам
-    const weatherCache = new Map(); // key -> { ts, data }
-    // Отмена предыдущих запросов
+    const weatherCache = new Map();
     let weatherAbort = null;
     let geoAbort = null;
 
@@ -493,6 +534,7 @@
     const themeToggle = document.getElementById('themeToggle');
     const cityNameEl = document.getElementById('cityName');
     const tempBigEl = document.getElementById('tempBig');
+    const feelsLikeEl = document.getElementById('feelsLike');
     const weatherDescEl = document.getElementById('weatherDesc');
     const mascotArea = document.getElementById('mascotArea');
     const tipTextEl = document.getElementById('tipText');
@@ -501,8 +543,10 @@
     const dailyList = document.getElementById('dailyList');
     const humidityEl = document.getElementById('humidity');
     const windEl = document.getElementById('wind');
+    const pressureEl = document.getElementById('pressure');
     const uvIndexEl = document.getElementById('uvIndex');
     const sunTimeEl = document.getElementById('sunTime');
+    const dayLengthEl = document.getElementById('dayLength');
 
     function weatherCodeToDesc(code) {
       const map = {
@@ -524,22 +568,108 @@
       return parts.join(' ');
     }
 
-    function getWeatherWiClass(code, isNight) {
-      if (code === 0) return isNight ? 'wi-night-clear' : 'wi-day-sunny';
-      if (code === 1) return isNight ? 'wi-night-alt-partly-cloudy' : 'wi-day-sunny-overcast';
-      if (code === 2) return isNight ? 'wi-night-alt-cloudy' : 'wi-day-cloudy';
-      if (code === 3) return 'wi-cloudy';
-      if (code === 45 || code === 48) return 'wi-fog';
-      if (code >= 51 && code <= 57) return 'wi-sprinkle';
-      if (code >= 61 && code <= 67) return 'wi-rain';
-      if (code >= 71 && code <= 77) return 'wi-snow';
-      if (code >= 80 && code <= 82) return 'wi-showers';
-      if (code === 85 || code === 86) return 'wi-snow-wind';
-      if (code >= 95) return 'wi-thunderstorm';
-      return 'wi-cloudy';
+    function getWeatherIconSVG(code, isNight) {
+      const stroke = isNight ? '#7C8DB8' : '#8FA8C4';
+      const cloudFill = isNight ? '#3A4A72' : '#D6E2EE';
+      const cloudFill2 = isNight ? '#46588A' : '#E8F2FC';
+
+      if ((code >= 71 && code <= 77) || code === 85 || code === 86) {
+        return `<svg viewBox="0 0 32 32">
+          <ellipse cx="16" cy="18" rx="10" ry="5" fill="${cloudFill}" stroke="${stroke}" stroke-width="1.2"/>
+          <circle cx="11" cy="16" r="4.5" fill="${cloudFill}" stroke="${stroke}" stroke-width="1.2"/>
+          <circle cx="17" cy="14" r="5.5" fill="${cloudFill2}" stroke="${stroke}" stroke-width="1.2"/>
+          <circle cx="22" cy="16" r="4" fill="${cloudFill}" stroke="${stroke}" stroke-width="1.2"/>
+          <g stroke="#3B82F6" stroke-width="1.4" stroke-linecap="round">
+            <g transform="translate(11,26)"><line x1="0" y1="-3" x2="0" y2="3"/><line x1="-2.6" y1="-1.5" x2="2.6" y2="1.5"/><line x1="-2.6" y1="1.5" x2="2.6" y2="-1.5"/></g>
+            <g transform="translate(16,28)"><line x1="0" y1="-3" x2="0" y2="3"/><line x1="-2.6" y1="-1.5" x2="2.6" y2="1.5"/><line x1="-2.6" y1="1.5" x2="2.6" y2="-1.5"/></g>
+            <g transform="translate(21,26)"><line x1="0" y1="-3" x2="0" y2="3"/><line x1="-2.6" y1="-1.5" x2="2.6" y2="1.5"/><line x1="-2.6" y1="1.5" x2="2.6" y2="-1.5"/></g>
+          </g>
+        </svg>`;
+      }
+
+      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
+        return `<svg viewBox="0 0 32 32">
+          <ellipse cx="16" cy="18" rx="10" ry="5" fill="${cloudFill}" stroke="${stroke}" stroke-width="1.2"/>
+          <circle cx="11" cy="16" r="4.5" fill="${cloudFill}" stroke="${stroke}" stroke-width="1.2"/>
+          <circle cx="17" cy="14" r="5.5" fill="${cloudFill2}" stroke="${stroke}" stroke-width="1.2"/>
+          <circle cx="22" cy="16" r="4" fill="${cloudFill}" stroke="${stroke}" stroke-width="1.2"/>
+          <g stroke="#3B82F6" stroke-width="1.6" stroke-linecap="round">
+            <line x1="11" y1="24" x2="9" y2="30"/>
+            <line x1="16" y1="25" x2="14" y2="31"/>
+            <line x1="21" y1="24" x2="19" y2="30"/>
+          </g>
+        </svg>`;
+      }
+
+      if (code >= 95) {
+        return `<svg viewBox="0 0 32 32">
+          <ellipse cx="16" cy="16" rx="10" ry="5" fill="${isNight ? '#4A5680' : '#8E9BB5'}" stroke="${isNight ? '#7C8DB8' : '#5C6A85'}" stroke-width="1.2"/>
+          <circle cx="11" cy="14" r="4.5" fill="${isNight ? '#4A5680' : '#8E9BB5'}" stroke="${isNight ? '#7C8DB8' : '#5C6A85'}" stroke-width="1.2"/>
+          <circle cx="17" cy="12" r="5.5" fill="${isNight ? '#586492' : '#9DA9C2'}" stroke="${isNight ? '#7C8DB8' : '#5C6A85'}" stroke-width="1.2"/>
+          <circle cx="22" cy="14" r="4" fill="${isNight ? '#4A5680' : '#8E9BB5'}" stroke="${isNight ? '#7C8DB8' : '#5C6A85'}" stroke-width="1.2"/>
+          <path d="M17 20 L13 27 L17 27 L14 32 L22 25 L18 25 L21 20 Z" fill="#FFD93D" stroke="#E8A53A" stroke-width="1" stroke-linejoin="round"/>
+        </svg>`;
+      }
+
+      if (code === 45 || code === 48) {
+        return `<svg viewBox="0 0 32 32">
+          <ellipse cx="16" cy="14" rx="10" ry="5" fill="${isNight ? '#3A4A72' : '#D6DEE8'}" stroke="${stroke}" stroke-width="1.2"/>
+          <circle cx="11" cy="12" r="4.5" fill="${isNight ? '#3A4A72' : '#D6DEE8'}" stroke="${stroke}" stroke-width="1.2"/>
+          <circle cx="17" cy="10" r="5.5" fill="${isNight ? '#46588A' : '#E2E8F0'}" stroke="${stroke}" stroke-width="1.2"/>
+          <circle cx="22" cy="12" r="4" fill="${isNight ? '#3A4A72' : '#D6DEE8'}" stroke="${stroke}" stroke-width="1.2"/>
+          <g stroke="${isNight ? '#B9C7DE' : '#8A99AD'}" stroke-width="1.6" stroke-linecap="round">
+            <line x1="7" y1="21" x2="25" y2="21"/>
+            <line x1="9" y1="25" x2="23" y2="25"/>
+            <line x1="11" y1="29" x2="21" y2="29"/>
+          </g>
+        </svg>`;
+      }
+
+      if (code === 3) {
+        return `<svg viewBox="0 0 32 32">
+          <ellipse cx="16" cy="18" rx="10" ry="5" fill="${isNight ? '#4A5A82' : '#C3CEDC'}" stroke="${isNight ? '#7C8DB8' : '#8A99AD'}" stroke-width="1.2"/>
+          <circle cx="11" cy="16" r="4.5" fill="${isNight ? '#4A5A82' : '#C3CEDC'}" stroke="${isNight ? '#7C8DB8' : '#8A99AD'}" stroke-width="1.2"/>
+          <circle cx="17" cy="14" r="5.5" fill="${isNight ? '#586A96' : '#D2DBE6'}" stroke="${isNight ? '#7C8DB8' : '#8A99AD'}" stroke-width="1.2"/>
+          <circle cx="22" cy="16" r="4" fill="${isNight ? '#4A5A82' : '#C3CEDC'}" stroke="${isNight ? '#7C8DB8' : '#8A99AD'}" stroke-width="1.2"/>
+        </svg>`;
+      }
+
+      if (isNight) {
+        return `<svg viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="9" fill="#FDE68A" stroke="#D9A83A" stroke-width="1.2"/>
+          <circle cx="19" cy="14" r="8" fill="#24335c"/>
+          <circle cx="9" cy="8" r="1.2" fill="#FDE68A"/>
+          <circle cx="25" cy="9" r="1" fill="#FDE68A"/>
+          <circle cx="8" cy="22" r="1" fill="#FDE68A"/>
+          <circle cx="24" cy="24" r="1.3" fill="#FDE68A"/>
+        </svg>`;
+      }
+
+      if (code === 1 || code === 2) {
+        return `<svg viewBox="0 0 32 32">
+          <circle cx="22" cy="11" r="6" fill="#FFD93D" stroke="#F0A93A" stroke-width="1.2"/>
+          <g stroke="#F0A93A" stroke-width="1.6" stroke-linecap="round">
+            <line x1="22" y1="2" x2="22" y2="4"/><line x1="31" y1="11" x2="29" y2="11"/>
+            <line x1="28" y1="5" x2="26.5" y2="6.5"/><line x1="28" y1="17" x2="26.5" y2="15.5"/>
+          </g>
+          <ellipse cx="13" cy="20" rx="9" ry="5" fill="#E8F2FC" stroke="${stroke}" stroke-width="1.2"/>
+          <circle cx="9" cy="18" r="4.5" fill="#E8F2FC" stroke="${stroke}" stroke-width="1.2"/>
+          <circle cx="14" cy="16" r="5.5" fill="#F2F8FF" stroke="${stroke}" stroke-width="1.2"/>
+          <circle cx="19" cy="18" r="4" fill="#E8F2FC" stroke="${stroke}" stroke-width="1.2"/>
+        </svg>`;
+      }
+
+      return `<svg viewBox="0 0 32 32">
+        <g stroke="#F0A93A" stroke-width="2" stroke-linecap="round">
+          <line x1="16" y1="2" x2="16" y2="6"/><line x1="16" y1="26" x2="16" y2="30"/>
+          <line x1="2" y1="16" x2="6" y2="16"/><line x1="26" y1="16" x2="30" y2="16"/>
+          <line x1="6" y1="6" x2="9" y2="9"/><line x1="23" y1="23" x2="26" y2="26"/>
+          <line x1="26" y1="6" x2="23" y2="9"/><line x1="9" y1="23" x2="6" y2="26"/>
+        </g>
+        <circle cx="16" cy="16" r="8" fill="#FFD93D" stroke="#F0A93A" stroke-width="1.5"/>
+      </svg>`;
     }
 
-    // ========== МАСКОТЫ ==========
     function getMascotSVG(weatherCode, isNight) {
       if ((weatherCode >= 71 && weatherCode <= 77) || weatherCode === 85 || weatherCode === 86) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
@@ -628,10 +758,10 @@
 
       if (weatherCode === 3) {
         return `<svg viewBox="0 0 120 120" class="mascot-svg">
-          <ellipse cx="60" cy="68" rx="34" ry="18" fill="#A9B6C7" stroke="#7C8B9E" stroke-width="2.5"/>
-          <circle cx="40" cy="62" r="16" fill="#A9B6C7" stroke="#7C8B9E" stroke-width="2.5"/>
-          <circle cx="62" cy="56" r="20" fill="#B8C4D3" stroke="#7C8B9E" stroke-width="2.5"/>
-          <circle cx="82" cy="62" r="15" fill="#A9B6C7" stroke="#7C8B9E" stroke-width="2.5"/>
+          <ellipse cx="60" cy="68" rx="34" ry="18" fill="#C3CEDC" stroke="#8A99AD" stroke-width="2.5"/>
+          <circle cx="40" cy="62" r="16" fill="#C3CEDC" stroke="#8A99AD" stroke-width="2.5"/>
+          <circle cx="62" cy="56" r="20" fill="#D2DBE6" stroke="#8A99AD" stroke-width="2.5"/>
+          <circle cx="82" cy="62" r="15" fill="#C3CEDC" stroke="#8A99AD" stroke-width="2.5"/>
           <circle cx="50" cy="62" r="2.6" fill="#2B3A4E"/>
           <circle cx="70" cy="62" r="2.6" fill="#2B3A4E"/>
           <path d="M54 73 Q60 68 66 73" stroke="#2B3A4E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
@@ -699,7 +829,6 @@
       </svg>`;
     }
 
-    // ========== ВОЛШЕБНЫЙ ШАРИК ДЛЯ СОВЕТА ==========
     function getTipIconSVG(weatherCode, isNight, tempC) {
       let inner = '';
       let glass = '#FDE68A';
@@ -727,11 +856,11 @@
           <line x1="42" y1="58" x2="58" y2="58"/>
         </g>`;
       } else if (weatherCode === 3) {
-        glass = '#B8C4D3'; glassStroke = '#7C8B9E'; glow = '#E8EEF5';
-        inner = `<ellipse cx="50" cy="50" rx="18" ry="11" fill="#E2E8F0" stroke="#7C8B9E" stroke-width="1.6"/>
-                 <circle cx="40" cy="46" r="9" fill="#E2E8F0" stroke="#7C8B9E" stroke-width="1.6"/>
-                 <circle cx="54" cy="43" r="10" fill="#EEF2F7" stroke="#7C8B9E" stroke-width="1.6"/>
-                 <circle cx="64" cy="46" r="8" fill="#E2E8F0" stroke="#7C8B9E" stroke-width="1.6"/>`;
+        glass = '#C3CEDC'; glassStroke = '#8A99AD'; glow = '#EEF2F7';
+        inner = `<ellipse cx="50" cy="50" rx="18" ry="11" fill="#E2E8F0" stroke="#8A99AD" stroke-width="1.6"/>
+                 <circle cx="40" cy="46" r="9" fill="#E2E8F0" stroke="#8A99AD" stroke-width="1.6"/>
+                 <circle cx="54" cy="43" r="10" fill="#EEF2F7" stroke="#8A99AD" stroke-width="1.6"/>
+                 <circle cx="64" cy="46" r="8" fill="#E2E8F0" stroke="#8A99AD" stroke-width="1.6"/>`;
       } else if (isNight) {
         glass = '#A5B4FC'; glassStroke = '#6D7FD1'; glow = '#E0E7FF';
         inner = `<circle cx="54" cy="48" r="12" fill="#FDE68A" stroke="#D9A83A" stroke-width="1.6"/>
@@ -789,7 +918,6 @@
       </svg>`;
     }
 
-    // ========== СОВЕТЫ ==========
     function getCozyTip(weatherCode, isNight, tempC) {
       if (weatherCode >= 95) return 'Гроза! Лучше остаться дома, заварить чай и посмотреть любимый фильм ⛈️';
       if ((weatherCode >= 71 && weatherCode <= 77) || weatherCode === 85 || weatherCode === 86) {
@@ -849,21 +977,41 @@
     }
 
     function formatTemp(tempC) {
+      if (tempC === null || tempC === undefined) return '--';
       return currentUnit === 'F' ? Math.round(tempC * 9 / 5 + 32) : Math.round(tempC);
     }
 
-    // ========== РЕНДЕР ==========
+    function formatDayLength(sunriseIso, sunsetIso) {
+      if (!sunriseIso || !sunsetIso) return '-- ч -- мин';
+      const sr = new Date(sunriseIso);
+      const ss = new Date(sunsetIso);
+      if (isNaN(sr) || isNaN(ss)) return '-- ч -- мин';
+      let diffMin = Math.round((ss - sr) / 60000);
+      if (diffMin < 0) diffMin += 24 * 60;
+      const h = Math.floor(diffMin / 60);
+      const m = diffMin % 60;
+      return `${h} ч ${m} мин`;
+    }
+
     function renderAll(weatherData, cityName) {
       const current = weatherData.current_weather;
       currentTempC = current.temperature;
       currentWeatherCode = current.weathercode;
       currentIsNight = (current.is_day === 0);
+      currentFeelsC = (typeof current.apparent_temperature === 'number')
+        ? current.apparent_temperature
+        : (weatherData.hourly?.apparent_temperature?.[new Date().getHours()] ?? null);
 
-      const displayTemp = formatTemp(currentTempC);
-      tempBigEl.innerHTML = `${displayTemp}<span class="temp-unit">°${currentUnit}</span>`;
-
+      tempBigEl.innerHTML = `${formatTemp(currentTempC)}<span class="temp-unit">°${currentUnit}</span>`;
       cityNameEl.textContent = cityName;
       weatherDescEl.textContent = weatherCodeToDesc(currentWeatherCode);
+
+      if (currentFeelsC !== null) {
+        feelsLikeEl.textContent = `Ощущается как ${formatTemp(currentFeelsC)}°${currentUnit}`;
+        feelsLikeEl.style.display = '';
+      } else {
+        feelsLikeEl.style.display = 'none';
+      }
 
       const nightNow = currentIsNight || currentTheme === 'night';
       mascotArea.innerHTML = getMascotSVG(currentWeatherCode, nightNow);
@@ -876,6 +1024,13 @@
       if (weatherData.hourly) {
         humidityEl.textContent = (weatherData.hourly.relativehumidity_2m?.[hourIndex] ?? 50) + '%';
         windEl.textContent = (weatherData.hourly.windspeed_10m?.[hourIndex] ?? 3) + ' м/с';
+
+        const sp = weatherData.hourly.surface_pressure?.[hourIndex];
+        pressureEl.textContent = (typeof sp === 'number')
+          ? Math.round(sp * HPA_TO_MMHG) + ' мм'
+          : '-- мм';
+      } else {
+        pressureEl.textContent = '-- мм';
       }
 
       let uv = null;
@@ -887,14 +1042,17 @@
       uvIndexEl.textContent = (uv === null || uv === undefined) ? '--' : uv;
 
       if (weatherData.daily && weatherData.daily.sunrise && weatherData.daily.sunset) {
-        const sunrise = weatherData.daily.sunrise[0]?.slice(11, 16) || '--:--';
-        const sunset = weatherData.daily.sunset[0]?.slice(11, 16) || '--:--';
+        const srIso = weatherData.daily.sunrise[0];
+        const ssIso = weatherData.daily.sunset[0];
+        const sunrise = srIso?.slice(11, 16) || '--:--';
+        const sunset = ssIso?.slice(11, 16) || '--:--';
         sunTimeEl.textContent = `${sunrise} / ${sunset}`;
+        dayLengthEl.textContent = formatDayLength(srIso, ssIso);
       } else {
         sunTimeEl.textContent = '-- / --';
+        dayLengthEl.textContent = '-- ч -- мин';
       }
 
-      // Почасовой — фрагментом для скорости
       if (weatherData.hourly) {
         const frag = document.createDocumentFragment();
         const baseHour = now.getHours();
@@ -905,12 +1063,11 @@
           const hour = (baseHour + i) % 24;
           const timeStr = hour.toString().padStart(2, '0') + ':00';
           const hourIsNight = (hour >= 21 || hour <= 5);
-          const icon = getWeatherWiClass(code, hourIsNight);
           const card = document.createElement('div');
           card.className = 'hour-card';
           card.innerHTML = `
             <div class="hour-time">${timeStr}</div>
-            <i class="wi ${icon}"></i>
+            <div class="hour-icon">${getWeatherIconSVG(code, hourIsNight)}</div>
             <div class="hour-temp">${temp}°</div>`;
           frag.appendChild(card);
         }
@@ -918,26 +1075,65 @@
         hourlyScroll.appendChild(frag);
       }
 
-      // Дневной — фрагментом
       if (weatherData.daily) {
         const frag = document.createDocumentFragment();
         const days = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+        const hourlyTimes = weatherData.hourly?.time || [];
+        const hourlyTemps = weatherData.hourly?.temperature_2m || [];
+        const hourlyCodes = weatherData.hourly?.weathercode || [];
+
+        function findHourIndex(dateStr, hour) {
+          const target = `${dateStr}T${String(hour).padStart(2, '0')}:00`;
+          const idx = hourlyTimes.indexOf(target);
+          if (idx !== -1) return idx;
+          return hourlyTimes.findIndex(t => t.startsWith(dateStr) && parseInt(t.slice(11, 13), 10) === hour);
+        }
+
         for (let i = 0; i < 5; i++) {
-          const date = new Date(weatherData.daily.time[i]);
+          const dateStr = weatherData.daily.time[i];
+          const date = new Date(dateStr);
           const dayName = days[date.getDay()];
           const max = formatTemp(weatherData.daily.temperature_2m_max[i]);
           const min = formatTemp(weatherData.daily.temperature_2m_min[i]);
           const code = weatherData.daily.weathercode[i];
-          const icon = getWeatherWiClass(code, false);
+
+          const nextDateStr = weatherData.daily.time[i + 1] || dateStr;
+          const partDefs = [
+            { label: 'Утро',  date: dateStr,     hour: 9  },
+            { label: 'День',  date: dateStr,     hour: 15 },
+            { label: 'Вечер', date: dateStr,     hour: 21 },
+            { label: 'Ночь',  date: nextDateStr, hour: 3  }
+          ];
+
+          let partsHtml = '';
+          for (const p of partDefs) {
+            const idx = findHourIndex(p.date, p.hour);
+            let pTemp = '--', pCode = code;
+            if (idx !== -1) {
+              pTemp = formatTemp(hourlyTemps[idx]) + '°';
+              pCode = hourlyCodes[idx] ?? code;
+            }
+            const pIsNight = (p.hour === 3 || p.hour === 21);
+            partsHtml += `
+              <div class="day-part">
+                <div class="day-part-label">${p.label}</div>
+                <div class="day-part-icon">${getWeatherIconSVG(pCode, pIsNight)}</div>
+                <div class="day-part-temp">${pTemp}</div>
+              </div>`;
+          }
+
           const item = document.createElement('div');
           item.className = 'daily-item';
           item.innerHTML = `
-            <div class="daily-day">${dayName}</div>
-            <div class="daily-icon"><i class="wi ${icon}"></i></div>
-            <div class="daily-temps">
-              <span class="min-temp">${min}°</span>
-              <span class="max-temp">${max}°</span>
-            </div>`;
+            <div class="daily-head">
+              <div class="daily-day">${dayName}</div>
+              <div class="daily-icon">${getWeatherIconSVG(code, false)}</div>
+              <div class="daily-temps">
+                <span class="min-temp">${min}°</span>
+                <span class="max-temp">${max}°</span>
+              </div>
+            </div>
+            <div class="daily-parts">${partsHtml}</div>`;
           frag.appendChild(item);
         }
         dailyList.innerHTML = '';
@@ -947,11 +1143,9 @@
       updateBackground(currentWeatherCode, nightNow);
     }
 
-    // ========== ЗАГРУЗКА С КЭШЕМ, ТАЙМАУТОМ И ОТМЕНОЙ ==========
     function cacheKey(lat, lon) {
       return `${lat.toFixed(2)},${lon.toFixed(2)}`;
     }
-
     function getCached(lat, lon) {
       const key = cacheKey(lat, lon);
       const entry = weatherCache.get(key);
@@ -962,7 +1156,6 @@
       }
       return entry.data;
     }
-
     function setCache(lat, lon, data) {
       weatherCache.set(cacheKey(lat, lon), { ts: Date.now(), data });
     }
@@ -970,12 +1163,9 @@
     function fetchWithTimeout(url, options = {}) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT);
-      const signal = options.signal || controller.signal;
-      // Если передан внешний signal — объединяем
-      let finalSignal = signal;
+      let finalSignal = controller.signal;
       if (options.signal) {
         const outer = options.signal;
-        finalSignal = controller.signal;
         if (outer.aborted) controller.abort();
         else outer.addEventListener('abort', () => controller.abort(), { once: true });
       }
@@ -993,7 +1183,6 @@
         return;
       }
 
-      // Отменяем предыдущий запрос погоды
       if (weatherAbort) weatherAbort.abort();
       weatherAbort = new AbortController();
 
@@ -1003,8 +1192,8 @@
       try {
         const params = new URLSearchParams({
           latitude: lat, longitude: lon,
-          current_weather: 'true',
-          hourly: 'temperature_2m,relativehumidity_2m,windspeed_10m,weathercode',
+          current: 'temperature_2m,weathercode,is_day,apparent_temperature',
+          hourly: 'temperature_2m,relativehumidity_2m,windspeed_10m,weathercode,surface_pressure',
           daily: 'temperature_2m_max,temperature_2m_min,weathercode,sunrise,sunset,uv_index_max',
           timezone: 'auto', forecast_days: '6'
         });
@@ -1013,13 +1202,22 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
 
+        if (data.current && !data.current_weather) {
+          data.current_weather = {
+            temperature: data.current.temperature_2m,
+            weathercode: data.current.weathercode,
+            is_day: data.current.is_day,
+            apparent_temperature: data.current.apparent_temperature
+          };
+        }
+
         setCache(lat, lon, data);
         lastWeatherData = data;
         currentLat = lat; currentLon = lon;
         if (cityName) currentCity = cityName;
         renderAll(data, currentCity);
       } catch (e) {
-        if (e.name === 'AbortError') return; // отменено — не показываем ошибку
+        if (e.name === 'AbortError') return;
         console.error('Ошибка загрузки погоды:', e);
         weatherDescEl.textContent = 'Не удалось загрузить :(';
       } finally {
@@ -1101,7 +1299,7 @@
     });
 
     window.addEventListener('load', () => {
-      fetchWeather(55.7558, 37.6173, 'Москва');
+      fetchWeather(55.3547, 86.0873, 'Кемерово');
     });
   </script>
 </body>
