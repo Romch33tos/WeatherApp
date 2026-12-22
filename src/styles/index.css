@@ -37,6 +37,7 @@
 html, body {
   width: 100%;
   max-width: 100%;
+  overflow-x: hidden;
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
@@ -73,8 +74,8 @@ body {
   border: 1px solid var(--card-border);
   transition: background 0.4s, box-shadow 0.4s, border-color 0.4s;
   overflow-x: hidden;
-  overflow-y: visible;
-  flex-shrink: 0;
+  overflow-y: hidden;
+  flex-shrink: 1;
 }
 
 body.night .app-container {
@@ -169,7 +170,9 @@ body.night .search-wrapper input { color: var(--text-night); }
   font-size: 1.3rem;
   color: #5f7288;
   box-shadow: 0 4px 12px rgba(31, 42, 58, 0.08);
-  flex-shrink: 0;
+  flex: 0 0 auto;
+  padding: 0;
+  line-height: 1;
 }
 
 body.night .geo-btn {
@@ -196,7 +199,7 @@ body.night .geo-btn {
   transition: 0.2s;
   min-height: 44px;
   white-space: nowrap;
-  min-width: 0;
+  flex: 0 0 auto;
 }
 
 .unit-toggle:hover,
@@ -233,6 +236,7 @@ body.night .theme-toggle:hover {
   font-weight: 700;
   color: var(--text-soft);
   margin-right: 4px;
+  flex: 0 0 auto;
 }
 
 body.night .quick-cities span { color: var(--text-night-soft); }
@@ -254,6 +258,7 @@ body.night .quick-cities span { color: var(--text-night-soft); }
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  flex: 0 1 auto;
 }
 
 body.night .city-chip {
@@ -696,6 +701,8 @@ body.night .detail-info p { color: var(--text-night); }
     border-radius: 34px;
     width: 100%;
     max-width: 100%;
+    overflow-x: hidden;
+    overflow-y: hidden;
   }
 
   .top-bar { gap: 6px; }
@@ -705,11 +712,17 @@ body.night .detail-info p { color: var(--text-night); }
   .main-card,
   .cozy-tip,
   .daily-list,
-  .details-grid,
-  .hourly-scroll {
+  .details-grid {
     max-width: 100%;
     min-width: 0;
     overflow: hidden;
+  }
+
+  .hourly-scroll {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
   }
 
   .top-bar > *,
@@ -735,29 +748,32 @@ body.night .detail-info p { color: var(--text-night); }
     font-size: 0.9rem;
   }
 
-  .geo-btn,
+  .geo-btn {
+    order: 2;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    font-size: 1.2rem;
+    overflow: visible;
+  }
+
   .unit-toggle,
   .theme-toggle {
     flex: 1 1 0;
-    min-width: 0;
+    min-width: max-content;
     max-width: 100%;
-    width: auto;
-    padding: 8px 4px;
+    padding: 8px 10px;
     font-size: 0.78rem;
     justify-content: center;
     text-align: center;
     min-height: 44px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .unit-toggle,
-  .theme-toggle {
-    white-space: normal;
+    white-space: nowrap;
+    overflow: visible;
     line-height: 1.1;
   }
 
-  .geo-btn { order: 2; height: 44px; }
   .unit-toggle { order: 3; }
   .theme-toggle { order: 4; }
 
@@ -793,7 +809,7 @@ body.night .detail-info p { color: var(--text-night); }
   .city-chip {
     padding: 6px 12px;
     font-size: 0.82rem;
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     min-width: 0;
     max-width: 100%;
   }
@@ -837,14 +853,19 @@ body.night .detail-info p { color: var(--text-night); }
   .details-grid { grid-template-columns: 1fr; }
   .detail-card { padding: 10px 12px; }
 
-  .geo-btn,
+  .geo-btn {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+  }
+
   .unit-toggle,
   .theme-toggle {
     font-size: 0.72rem;
-    padding: 8px 2px;
+    padding: 8px 6px;
   }
 
-  .geo-btn { height: 42px; }
   .city-name { font-size: 1.5rem; }
   .weather-desc { font-size: 1rem; }
 
