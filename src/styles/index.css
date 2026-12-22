@@ -412,3 +412,21 @@ body.night::before {
     transition-duration: 0.01ms !important;
   }
 }
+
+.day-part-desc {
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.75;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+body.night .day-part-desc { color: var(--text-night-soft); }
+
+@media (max-width: 700px) {
+  .day-part-desc {
+    font-size: 0.72rem;
+  }
+}
