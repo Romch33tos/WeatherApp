@@ -20,6 +20,18 @@ export function weatherCodeToDesc(code) {
   return parts.join(' ');
 }
 
+export function weatherCodeToShortDesc(code) {
+  if (code === 0) return 'Ясно';
+  if (code === 1) return 'Ясно';
+  if (code === 2) return 'Облачно';
+  if (code === 3) return 'Пасмурно';
+  if (code === 45 || code === 48) return 'Туман';
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return 'Дождь';
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'Снег';
+  if (code >= 95) return 'Гроза';
+  return 'Облачно';
+}
+
 export function getCozyTip(weatherCode, isNight, tempC) {
   if (weatherCode >= 95) return 'Гроза! Лучше остаться дома, заварить чай и посмотреть любимый фильм ⛈️';
   if ((weatherCode >= 71 && weatherCode <= 77) || weatherCode === 85 || weatherCode === 86) {
