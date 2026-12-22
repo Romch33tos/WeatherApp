@@ -73,8 +73,6 @@ body {
   box-shadow: 0 25px 45px -18px rgba(31, 42, 58, 0.3), inset 0 1px 4px rgba(255, 255, 255, 0.75);
   border: 1px solid var(--card-border);
   transition: background 0.4s, box-shadow 0.4s, border-color 0.4s;
-  overflow-x: hidden;
-  overflow-y: hidden;
   flex-shrink: 1;
 }
 
@@ -701,29 +699,9 @@ body.night .detail-info p { color: var(--text-night); }
     border-radius: 34px;
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
-    overflow-y: hidden;
   }
 
   .top-bar { gap: 6px; }
-
-  .top-bar,
-  .quick-cities,
-  .main-card,
-  .cozy-tip,
-  .daily-list,
-  .details-grid {
-    max-width: 100%;
-    min-width: 0;
-    overflow: hidden;
-  }
-
-  .hourly-scroll {
-    max-width: 100%;
-    min-width: 0;
-    overflow-x: auto;
-    overflow-y: hidden;
-  }
 
   .top-bar > *,
   .quick-cities > *,
@@ -756,13 +734,12 @@ body.night .detail-info p { color: var(--text-night); }
     min-width: 44px;
     padding: 0;
     font-size: 1.2rem;
-    overflow: visible;
   }
 
   .unit-toggle,
   .theme-toggle {
     flex: 1 1 0;
-    min-width: max-content;
+    min-width: 0;
     max-width: 100%;
     padding: 8px 10px;
     font-size: 0.78rem;
@@ -770,7 +747,8 @@ body.night .detail-info p { color: var(--text-night); }
     text-align: center;
     min-height: 44px;
     white-space: nowrap;
-    overflow: visible;
+    overflow: hidden;
+    text-overflow: ellipsis;
     line-height: 1.1;
   }
 
