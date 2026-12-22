@@ -82,7 +82,6 @@ body.night .app-container {
   box-shadow: 0 25px 45px -18px rgba(0, 0, 0, 0.6);
 }
 
-/* ===== TOP BAR ===== */
 .top-bar {
   display: flex;
   flex-wrap: wrap;
@@ -218,7 +217,6 @@ body.night .theme-toggle:hover {
   background: rgba(255, 255, 255, 0.2);
 }
 
-/* ===== QUICK CITIES ===== */
 .quick-cities {
   display: flex;
   flex-wrap: wrap;
@@ -277,7 +275,6 @@ body.night .city-chip:hover {
   color: #fff;
 }
 
-/* ===== MAIN CARD ===== */
 .main-card {
   display: flex;
   flex-wrap: wrap;
@@ -293,7 +290,6 @@ body.night .city-chip:hover {
   box-shadow: 0 12px 26px -12px rgba(31, 42, 58, 0.22);
   width: 100%;
   min-width: 0;
-  overflow: hidden;
 }
 
 body.night .main-card {
@@ -384,7 +380,6 @@ body.night .weather-desc { color: var(--text-night-soft); }
 
 .mascot-svg svg { width: 100%; height: 100%; overflow: visible; }
 
-/* ===== COZY TIP ===== */
 .cozy-tip {
   background: var(--tip-bg);
   backdrop-filter: blur(8px);
@@ -400,7 +395,6 @@ body.night .weather-desc { color: var(--text-night-soft); }
   box-shadow: 0 10px 20px -12px rgba(31, 42, 58, 0.22);
   width: 100%;
   min-width: 0;
-  overflow: hidden;
 }
 
 body.night .cozy-tip {
@@ -428,7 +422,6 @@ body.night .cozy-tip {
   word-break: break-word;
 }
 
-/* ===== SECTION TITLE ===== */
 .section-title {
   font-weight: 700;
   font-size: 1.1rem;
@@ -442,7 +435,6 @@ body.night .cozy-tip {
 
 body.night .section-title { color: var(--text-night); }
 
-/* ===== HOURLY ===== */
 .hourly-scroll {
   display: flex;
   gap: 12px;
@@ -489,7 +481,6 @@ body.night .hour-temp { color: var(--text-night); }
 .hour-time { font-size: 0.75rem; opacity: 0.7; font-weight: 600; }
 body.night .hour-time { color: var(--text-night-soft); }
 
-/* ===== DAILY ===== */
 .daily-list {
   display: flex;
   flex-direction: column;
@@ -610,7 +601,6 @@ body.night .day-part-desc { color: var(--text-night-soft); }
 
 body.night .day-part-temp { color: var(--text-night); }
 
-/* ===== DETAILS ===== */
 .details-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -675,7 +665,6 @@ body.night .detail-info h4 { color: var(--text-night-soft); }
 
 body.night .detail-info p { color: var(--text-night); }
 
-/* ===== HOVER ===== */
 @media (hover: none) {
   .search-wrapper button:hover,
   .geo-btn:hover,
@@ -685,7 +674,6 @@ body.night .detail-info p { color: var(--text-night); }
   .hour-card:hover { transform: none; }
 }
 
-/* ===== MOBILE ===== */
 @media (max-width: 700px) {
   body {
     padding: 10px;
@@ -699,6 +687,13 @@ body.night .detail-info p { color: var(--text-night); }
     border-radius: 34px;
     width: 100%;
     max-width: 100%;
+  }
+
+  .app-container,
+  .main-card,
+  .cozy-tip {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   .top-bar { gap: 6px; }
@@ -821,7 +816,6 @@ body.night .detail-info p { color: var(--text-night); }
   .search-wrapper input { font-size: 16px; }
 }
 
-/* ===== SMALL MOBILE ===== */
 @media (max-width: 380px) {
   .app-container { padding: 14px 10px; border-radius: 28px; }
 
@@ -853,7 +847,6 @@ body.night .detail-info p { color: var(--text-night); }
   .cozy-tip span { font-size: 0.9rem; }
 }
 
-/* ===== NIGHT STARS ===== */
 body.night::before {
   content: '';
   position: fixed;
