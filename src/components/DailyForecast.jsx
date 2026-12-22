@@ -1,4 +1,5 @@
 import { WeatherIcon } from '../utils/weatherIcons.jsx';
+import { weatherCodeToShortDesc } from '../utils/weatherCodes.js';
 
 const DAY_NAMES = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
 
@@ -69,6 +70,7 @@ export default function DailyForecast({ daily, hourly, unit }) {
                 <div className="day-part-icon">
                   <WeatherIcon code={pCode} isNight={pIsNight} />
                 </div>
+                <div className="day-part-desc">{weatherCodeToShortDesc(pCode)}</div>
                 <div className="day-part-temp">{pTemp}</div>
               </div>
             );
