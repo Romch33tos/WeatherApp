@@ -42,6 +42,15 @@ html, body {
   -webkit-text-size-adjust: 100%;
 }
 
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 body {
   min-height: 100vh;
   min-height: 100dvh;
@@ -74,6 +83,7 @@ body {
   border: 1px solid var(--card-border);
   transition: background 0.4s, box-shadow 0.4s, border-color 0.4s;
   flex-shrink: 1;
+  overflow-x: hidden;
 }
 
 body.night .app-container {
