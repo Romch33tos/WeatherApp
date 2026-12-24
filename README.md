@@ -21,16 +21,6 @@
 
 ---
 
-## 📸 Скриншоты
-
-<div align="center">
-  <img width="800" alt="Дневная тема Weathsy" src="https://github.com/user-attachments/assets/dba468c7-6f7b-4fd6-a69f-1be38ca66311" />
-  <br /><br />
-  <img width="800" alt="Ночная тема Weathsy" src="https://github.com/user-attachments/assets/e3be2f3f-b9e4-4b78-9eda-7966e40b5552" />
-</div>
-
----
-
 ## 🎨 Основной функционал
 
 | Возможность | Описание |
