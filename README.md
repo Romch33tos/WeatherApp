@@ -6,7 +6,7 @@
 
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-deployed-4BB9A7?style=for-the-badge&logo=github&logoColor=white)](https://pages.github.com/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-deployed-4BB9A7?style=for-the-badge&logo=github&logoColor=white)](https://romch33tos.github.io/Weathsy/)
 [![License](https://img.shields.io/badge/license-MIT-FFD93D?style=for-the-badge)](./LICENSE)
 
 *Погода, которая обнимает* 🧣
